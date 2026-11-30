@@ -47,7 +47,8 @@ extension Account {
                 if let name = sealed.practiceName, let practice = sealed.practice { names[practice] = name }
                 continue
             }
-            guard let record = sealed.record(id: log.id) else { refused += 1; continue }
+            // Corrections are not read on iOS yet (see SealedSession.correction).
+            guard sealed.correction != true, let record = sealed.record(id: log.id) else { refused += 1; continue }
             sessions.append(record.session)
             if let name = sealed.practiceName { names[record.session.practiceID] = name }
         }

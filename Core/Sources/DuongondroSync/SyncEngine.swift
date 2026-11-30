@@ -194,6 +194,7 @@ public struct SyncEngine: Sendable {
         // sealed one it cannot. They must agree, or this is an old blob replayed.
         guard session.updatedAt == Statements.millis(log.updatedAt) else { return .refused }
         let db = account.database
+        if session.correction == true { return .refused }
         if let record = session.record(id: log.id) {
             return try db.applyRemote(record, practiceName: session.practiceName, generation: generation) ? .applied : .unchanged
         }
@@ -231,6 +232,10 @@ public struct SyncEngine: Sendable {
 struct SealedSession: Codable {
     /// "practice" on a practice record (docs/crypto.md); a session has none.
     var kind: String?
+    /// A count correction from Android 0.5 (docs/crypto.md, design decision 34).
+    /// This app has no corrections yet, so it skips them rather than count one as
+    /// a sitting; a negative one would also break the sessions table's CHECK.
+    var correction: Bool?
     var practice: String?
     var count: Int?
     var day: String?
