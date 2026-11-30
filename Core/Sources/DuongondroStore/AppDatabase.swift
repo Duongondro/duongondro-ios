@@ -180,6 +180,19 @@ public final class AppDatabase: @unchecked Sendable {  // the generation counter
             // from before. Pending rows are never pushed, and Undo deletes them.
             try db.execute(sql: "ALTER TABLE sessions ADD COLUMN pending_until DATETIME")
         }
+        migrator.registerMigration("v6") { db in
+            // Practice records (docs/crypto.md in duongondro-api): when a setting was
+            // last changed by hand (0: before records existed), when the practice last
+            // changed here at all, and the time of the record last sent or applied,
+            // all Unix milliseconds. Every practice is dirty, so each phone sends what
+            // it holds once.
+            try db.execute(sql: """
+                ALTER TABLE practices ADD COLUMN settings_at INTEGER NOT NULL DEFAULT 0;
+                ALTER TABLE practices ADD COLUMN changed_at INTEGER NOT NULL DEFAULT 0;
+                ALTER TABLE practices ADD COLUMN record_at INTEGER;
+                UPDATE practices SET dirty = 1;
+                """)
+        }
         return migrator
     }
 
@@ -228,15 +241,19 @@ public final class AppDatabase: @unchecked Sendable {  // the generation counter
     // MARK: - Writing
 
     /// Inserts or updates a tracked practice.
+    /// A change by hand: its settings time is stamped when a setting differs from what is stored.
     public func save(_ p: TrackedPractice) throws {
-        try writer.write { db in try Self.upsert(p, db) }
+        try writer.write { db in try Self.upsert(p, db, edited: true) }
     }
 
     /// Moves practices into the given order (ids not listed keep theirs).
     public func reorder(_ ids: [String]) throws {
         try writer.write { db in
+            let now = Self.millis(Date())
             for (i, id) in ids.enumerated() {
-                try db.execute(sql: "UPDATE practices SET sort_order = ?, dirty = 1 WHERE id = ?", arguments: [i, id])
+                // Only a practice that moved: its order is a setting (docs/crypto.md, Practice record).
+                try db.execute(sql: "UPDATE practices SET sort_order = ?, dirty = 1, settings_at = ?, changed_at = ? WHERE id = ? AND sort_order != ?",
+                               arguments: [i, now, try Self.nextPracticeStamp(id, db), id, i])
             }
         }
     }
@@ -320,6 +337,8 @@ public final class AppDatabase: @unchecked Sendable {  // the generation counter
                     days = excluded.days, longest = excluded.longest, last_day = excluded.last_day,
                     time_zone = excluded.time_zone, dirty = 1
                 """, arguments: [seed.practiceID, seed.days, seed.longest, seed.lastDay.description, seed.timeZoneID])
+            try db.execute(sql: "UPDATE practices SET dirty = 1, changed_at = ? WHERE id = ?",
+                           arguments: [try Self.nextPracticeStamp(seed.practiceID, db), seed.practiceID])
         }
     }
 
@@ -334,7 +353,7 @@ public final class AppDatabase: @unchecked Sendable {  // the generation counter
     public func completeOnboarding(practices: [TrackedPractice], seeds: [StreakSeed], preferences: Preferences) throws {
         let json = String(decoding: try JSONEncoder().encode(preferences), as: UTF8.self)
         try writer.write { db in
-            for p in practices { try Self.upsert(p, db) }
+            for p in practices { try Self.upsert(p, db, edited: true) }
             for s in seeds {
                 try db.execute(sql: "INSERT OR REPLACE INTO streak_seeds (practice_id, days, longest, last_day, time_zone) VALUES (?, ?, ?, ?, ?)",
                                arguments: [s.practiceID, s.days, s.longest, s.lastDay.description, s.timeZoneID])
@@ -559,7 +578,7 @@ public final class AppDatabase: @unchecked Sendable {  // the generation counter
     public func clearSyncState() throws {
         generationLock.withLock { generationValue += 1 }
         try writer.write { db in
-            try db.execute(sql: "DELETE FROM sync_state; DELETE FROM friends; DELETE FROM friend_seqs; UPDATE public_streaks SET seq = 0; UPDATE sessions SET dirty = 1;")
+            try db.execute(sql: "DELETE FROM sync_state; DELETE FROM friends; DELETE FROM friend_seqs; UPDATE public_streaks SET seq = 0; UPDATE sessions SET dirty = 1; UPDATE practices SET dirty = 1, record_at = NULL;")
         }
     }
 
@@ -575,7 +594,7 @@ public final class AppDatabase: @unchecked Sendable {  // the generation counter
 
     /// Marks every session dirty: after a key rotation or a server restore, everything is pushed again.
     public func markAllDirty() throws {
-        try writer.write { db in try db.execute(sql: "UPDATE sessions SET dirty = 1") }
+        try writer.write { db in try db.execute(sql: "UPDATE sessions SET dirty = 1; UPDATE practices SET dirty = 1") }
     }
 
     /// Deletes a session as a mark, so the deletion syncs.
@@ -673,20 +692,115 @@ public final class AppDatabase: @unchecked Sendable {  // the generation counter
         }
     }
 
-    static func upsert(_ p: TrackedPractice, _ db: Database) throws {
+    /// Inserts or updates a practice. A change by hand (`edited`) stamps the
+    /// settings time when a setting differs from the stored row (docs/crypto.md,
+    /// Practice record); a merged record brings its own (`settingsAt`).
+    static func upsert(_ p: TrackedPractice, _ db: Database, edited: Bool = false, settingsAt: Int64? = nil) throws {
         let q = p.practice
+        var stamp = settingsAt
+        if stamp == nil, edited {
+            let stored = try Row.fetchOne(db, sql: "SELECT * FROM practices WHERE id = ?", arguments: [q.id]).map(TrackedPractice.init(row:))
+            if stored.map({ $0.settingsDiffer(from: p) }) ?? true { stamp = millis(Date()) }
+        }
         try db.execute(sql: """
             INSERT INTO practices (id, name, second_name, grp, target, streak_only_allowed, streak_only,
-                                   mala_size, is_custom, opening_count, archived, sort_order)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                                   mala_size, is_custom, opening_count, archived, sort_order, settings_at, changed_at)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             ON CONFLICT (id) DO UPDATE SET
                 name = excluded.name, second_name = excluded.second_name, grp = excluded.grp,
                 target = excluded.target, streak_only_allowed = excluded.streak_only_allowed,
                 streak_only = excluded.streak_only, mala_size = excluded.mala_size,
                 is_custom = excluded.is_custom, opening_count = excluded.opening_count,
-                archived = excluded.archived, sort_order = excluded.sort_order, dirty = 1
+                archived = excluded.archived, sort_order = excluded.sort_order, dirty = 1,
+                settings_at = CASE WHEN ? IS NULL THEN practices.settings_at ELSE excluded.settings_at END,
+                changed_at = excluded.changed_at
             """, arguments: [q.id, q.name, q.secondName, q.group.rawValue, q.target, q.streakOnlyAllowed, p.streakOnly,
-                             q.malaSize, q.isCustom, p.openingCount, p.archived, p.sortOrder])
+                             q.malaSize, q.isCustom, p.openingCount, p.archived, p.sortOrder, stamp ?? 0,
+                             try nextPracticeStamp(q.id, db), stamp])
+    }
+
+    /// When a practice changes: now, but always after its last change, so a push
+    /// marks it clean only if nothing changed since.
+    static func nextPracticeStamp(_ id: String, _ db: Database) throws -> Int64 {
+        let now = millis(Date())
+        guard let last = try Int64.fetchOne(db, sql: "SELECT changed_at FROM practices WHERE id = ?", arguments: [id]),
+              last >= now else { return now }
+        return last + 1
+    }
+
+    // MARK: - Practice records
+
+    struct RecordRow {
+        let settingsAt: Int64
+        let changedAt: Int64
+        let recordAt: Int64?
+    }
+
+    /// This phone's state of a practice as a record, without its time; nil if it does not track it.
+    static func localRecord(_ practice: String, _ db: Database) throws -> (PracticeRecord, RecordRow)? {
+        guard let row = try Row.fetchOne(db, sql: "SELECT * FROM practices WHERE id = ?", arguments: [practice]) else { return nil }
+        let p = TrackedPractice(row: row)
+        let seed = try Row.fetchOne(db, sql: "SELECT * FROM streak_seeds WHERE practice_id = ?", arguments: [practice]).map(StreakSeed.init(row:))
+        let r = RecordRow(settingsAt: row["settings_at"], changedAt: row["changed_at"], recordAt: row["record_at"])
+        return (PracticeRecord(p, seed: seed, settingsAt: r.settingsAt), r)
+    }
+
+    /// Practices whose record changed here since the server last acknowledged it.
+    public func dirtyPracticeRecords() throws -> [DirtyRecord] {
+        try writer.read { db in
+            try String.fetchAll(db, sql: "SELECT id FROM practices WHERE dirty = 1 ORDER BY sort_order, id").compactMap { id in
+                try Self.localRecord(id, db).map { DirtyRecord(record: $0.0, changedAt: $0.1.changedAt, sentAt: $0.1.recordAt) }
+            }
+        }
+    }
+
+    /// Marks a practice's record sent at `updatedAt`, and clean unless it changed again after `changedAt`.
+    public func markRecordSynced(_ practice: String, changedAt: Int64, updatedAt: Int64, generation: Int? = nil) throws {
+        try write(generation) { db in
+            try db.execute(sql: "UPDATE practices SET record_at = MAX(COALESCE(record_at, 0), ?) WHERE id = ?", arguments: [updatedAt, practice])
+            try db.execute(sql: "UPDATE practices SET dirty = 0 WHERE id = ? AND changed_at = ?", arguments: [practice, changedAt])
+        }
+    }
+
+    /// Merges a practice record from the server into this phone's state
+    /// (`PracticeRecord.merge`), adding the practice if this phone does not track
+    /// it. It stays dirty when the merge differs from what came, so the server
+    /// gets the merge. Returns whether anything changed here.
+    @discardableResult
+    public func applyRemoteRecord(_ record: PracticeRecord, generation: Int? = nil) throws -> Bool {
+        try write(generation) { db in
+            let local = try Self.localRecord(record.practice, db)
+            let merged = local.map { PracticeRecord.merge($0.0, record) } ?? record
+            let changed = local == nil || merged.content != local?.0.content
+            if changed { try Self.writeRecord(merged, db) }
+            try db.execute(sql: "UPDATE practices SET record_at = MAX(COALESCE(record_at, 0), ?) WHERE id = ?",
+                           arguments: [record.updatedAt, record.practice])
+            if merged.content == record.content {
+                // The server holds exactly this state now.
+                try db.execute(sql: "UPDATE practices SET dirty = 0 WHERE id = ?", arguments: [record.practice])
+            } else {
+                // This phone knew more: the merge goes up on the next push.
+                try db.execute(sql: "UPDATE practices SET dirty = 1, changed_at = ? WHERE id = ?",
+                               arguments: [try Self.nextPracticeStamp(record.practice, db), record.practice])
+            }
+            return changed
+        }
+    }
+
+    /// Writes a merged record into the practice and its seed.
+    static func writeRecord(_ r: PracticeRecord, _ db: Database) throws {
+        let known = try Row.fetchOne(db, sql: "SELECT * FROM practices WHERE id = ?", arguments: [r.practice]).map(TrackedPractice.init(row:))
+        var practice = known?.practice ?? Catalogue.builtIn.first { $0.id == r.practice }
+            ?? Practice(id: r.practice, name: r.practiceName ?? r.practice, group: .anyTime, target: nil,
+                        streakOnlyAllowed: true, isCustom: true)
+        if practice.isCustom, let name = r.practiceName { practice.name = name }
+        practice.target = r.target.flatMap { $0 > 0 ? $0 : nil }
+        practice.malaSize = r.malaSize.flatMap { $0 > 0 ? $0 : nil }
+        try upsert(TrackedPractice(practice: practice, streakOnly: r.streakOnly, openingCount: r.openingCount,
+                                   archived: r.archived, sortOrder: r.order), db, settingsAt: r.settingsAt)
+        guard let seed = r.seed?.streakSeed(practice: r.practice) else { return }
+        try db.execute(sql: "INSERT OR REPLACE INTO streak_seeds (practice_id, days, longest, last_day, time_zone) VALUES (?, ?, ?, ?, ?)",
+                       arguments: [seed.practiceID, seed.days, seed.longest, seed.lastDay.description, seed.timeZoneID])
     }
 }
 
@@ -853,5 +967,23 @@ public struct SyncRecord: Equatable, Sendable {
     init(row: Row) {
         let session = Session(row: row)
         self.init(session: session, updatedAt: row["updated_at"] ?? session.loggedAt, deletedAt: row["deleted_at"])
+    }
+}
+
+/// A practice's record as this phone holds it, waiting to go up.
+public struct DirtyRecord: Equatable, Sendable {
+    public var record: PracticeRecord
+    /// When the practice last changed here, to mark it clean only if it did not change again.
+    public var changedAt: Int64
+    /// The `updatedAt` of the record last sent or applied, which the next one must pass.
+    public var sentAt: Int64?
+}
+
+extension TrackedPractice {
+    /// Whether a practice's settings (what a practice record's settingsAt covers) differ.
+    func settingsDiffer(from other: TrackedPractice) -> Bool {
+        (practice.isCustom && practice.name != other.practice.name) || practice.target != other.practice.target
+            || practice.malaSize != other.practice.malaSize || streakOnly != other.streakOnly
+            || archived != other.archived || sortOrder != other.sortOrder
     }
 }

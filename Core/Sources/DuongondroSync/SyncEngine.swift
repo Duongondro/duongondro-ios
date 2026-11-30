@@ -65,6 +65,9 @@ public struct SyncEngine: Sendable {
             try db.markAllDirty()
             try await push(&state, &result, names: names, generation: generation)
         }
+        // Practice records go up after the pull, so what goes up is already merged
+        // with what the other phones sent (docs/crypto.md, Practice record).
+        try await pushRecords(&state, &result, generation: generation)
         return result
     }
 
@@ -104,6 +107,48 @@ public struct SyncEngine: Sendable {
         }
     }
 
+    func pushRecords(_ state: inout SyncState, _ result: inout Result, generation: Int) async throws {
+        let db = account.database
+        let dirty = try db.dirtyPracticeRecords()
+        guard !dirty.isEmpty else { return }
+        let seed = try account.identity().rawRepresentation
+        for d in dirty {
+            // After anything sent or applied before: the server keeps only a newer write.
+            var record = d.record
+            record.updatedAt = max(Statements.millis(Date()), (d.sentAt ?? 0) + 1)
+            let id = E2EE.practiceRecordID(identitySeed: seed, user: state.userID, practice: record.practice)
+            let stored: PracticeLog
+            do {
+                do {
+                    stored = try await putRecord(record, id: id, state: state)
+                } catch APIError.oldKey(let current) {
+                    state.keyVersion = try await account.receiveNewerKeys(user: state.userID)
+                    guard state.keyVersion >= current else { throw Account.Failure.missingSecret }
+                    try db.saveSyncState(state, generation: generation)
+                    stored = try await putRecord(record, id: id, state: state)
+                }
+            } catch let error as APIError where Self.isPerRecord(error) {
+                result.refused += 1
+                continue
+            }
+            if Statements.millis(stored.updatedAt) > record.updatedAt {
+                // Another phone's record got there first: merge it, and send the merge next time.
+                if case .applied = try apply(stored, user: state.userID, generation: generation) { result.pulled += 1 }
+                continue
+            }
+            try db.markRecordSynced(record.practice, changedAt: d.changedAt, updatedAt: record.updatedAt, generation: generation)
+            result.pushed += 1
+        }
+    }
+
+    func putRecord(_ record: PracticeRecord, id: UUID, state: SyncState) async throws -> PracticeLog {
+        let sealKey = E2EE.sealKey(practiceKey: try account.practiceKey(state.keyVersion), user: state.userID)
+        let sealed = try E2EE.sealSession(sealKey: sealKey, session: id, user: state.userID,
+                                          keyVersion: UInt32(state.keyVersion), json: try record.encoded())
+        return try await account.api.putLog(id: id, PracticeLogInput(
+            sealed: sealed, keyVersion: state.keyVersion, updatedAt: Self.date(record.updatedAt), deleted: false))
+    }
+
     static func isPerRecord(_ error: APIError) -> Bool {
         switch error {
         case .conflict, .notFound, .badRequest, .forbidden: return true
@@ -127,9 +172,21 @@ public struct SyncEngine: Sendable {
 
     func apply(_ log: PracticeLog, user: UUID, generation: Int) throws -> Applied {
         guard let sealed = log.sealed else { return .unchanged }
+        let json: Data
+        do {
+            json = try openJSON(sealed, id: log.id, keyVersion: log.keyVersion, user: user)
+        } catch {
+            return .unreadable
+        }
+        if PracticeRecord.isRecord(json) {
+            // A practice's own settings (docs/crypto.md, Practice record), checked like a session.
+            guard let record = try? PracticeRecord.decode(json),
+                  record.updatedAt == Statements.millis(log.updatedAt) else { return .refused }
+            return try account.database.applyRemoteRecord(record, generation: generation) ? .applied : .unchanged
+        }
         let session: SealedSession
         do {
-            session = try open(sealed, log: log, user: user)
+            session = try JSONDecoder().decode(SealedSession.self, from: json)
         } catch {
             return .unreadable
         }
@@ -152,10 +209,13 @@ public struct SyncEngine: Sendable {
     }
 
     func open(_ sealed: Data, id: UUID, keyVersion: Int, user: UUID) throws -> SealedSession {
+        try JSONDecoder().decode(SealedSession.self, from: openJSON(sealed, id: id, keyVersion: keyVersion, user: user))
+    }
+
+    func openJSON(_ sealed: Data, id: UUID, keyVersion: Int, user: UUID) throws -> Data {
         let practiceKey = try account.practiceKey(keyVersion)
         let sealKey = E2EE.sealKey(practiceKey: practiceKey, user: user)
-        let json = try E2EE.openSession(sealKey: sealKey, session: id, user: user, keyVersion: UInt32(keyVersion), sealed: sealed)
-        return try JSONDecoder().decode(SealedSession.self, from: json)
+        return try E2EE.openSession(sealKey: sealKey, session: id, user: user, keyVersion: UInt32(keyVersion), sealed: sealed)
     }
 
     /// The outer updatedAt: exactly the millisecond sealed inside, so the two agree
@@ -169,6 +229,8 @@ public struct SyncEngine: Sendable {
 /// may carry only its times, so everything else is optional on the way in.
 /// Times are Unix milliseconds.
 struct SealedSession: Codable {
+    /// "practice" on a practice record (docs/crypto.md); a session has none.
+    var kind: String?
     var practice: String?
     var count: Int?
     var day: String?

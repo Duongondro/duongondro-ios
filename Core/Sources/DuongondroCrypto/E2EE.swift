@@ -22,6 +22,7 @@ public enum E2EE {
     public static let labelPrf = "duongondro/v1/prf"
     public static let labelPrfWrap = "duongondro/v1/prf-wrap"
     public static let labelPrfSig = "duongondro/v1/prf-sig"
+    public static let labelPracticeRecord = "duongondro/v1/practice-record"
     static let statementPrefix = "duongondro/v1/"
 
     public static let keySize = 32
@@ -83,6 +84,20 @@ public enum E2EE {
     /// uuid(session) ‖ uuid(user) ‖ u32be(keyVersion): 36 bytes.
     public static func sessionAAD(session: UUID, user: UUID, keyVersion: UInt32) -> Data {
         session.bytes + user.bytes + uint32(keyVersion)
+    }
+
+    /// The key a practice record's id is made with (docs/crypto.md, Practice record).
+    public static func practiceRecordKey(identitySeed: Data, user: UUID) -> SymmetricKey {
+        derive(identitySeed, salt: user.bytes, info: labelPracticeRecord)
+    }
+
+    /// A practice record's log id: an HMAC of the practice id under a key from the
+    /// identity seed, shaped as a UUIDv7 so the server takes it like any log id.
+    public static func practiceRecordID(identitySeed: Data, user: UUID, practice: String) -> UUID {
+        var h = [UInt8](mac(practiceRecordKey(identitySeed: identitySeed, user: user), Data(practice.utf8)).prefix(16))
+        h[6] = 0x70 | (h[6] & 0x0f)
+        h[8] = 0x80 | (h[8] & 0x3f)
+        return UUID(bytes: Data(h))!
     }
 
     /// json ‖ 0x80 ‖ zero bytes up to the next multiple of 256, which hides the
