@@ -15,15 +15,9 @@ import DuongondroCore
 enum AppLanguage: String, CaseIterable, Identifiable {
     case system
     case english = "en"
-    case german = "de"
-    case russian = "ru"
-    case ukrainian = "uk"
     case polish = "pl"
-    case czech = "cs"
-    case slovak = "sk"
-    case hungarian = "hu"
-    case spanish = "es"
     case french = "fr"
+    case slovak = "sk"
 
     /// UserDefaults key (`@AppStorage`).
     static let storageKey = "appLanguage"

@@ -13,8 +13,8 @@
         },
         "pl" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "%1$@ ukończyła %2$@"
+            "state" : "translated",
+            "value" : "%1$@ wykonała praktykę: %2$@"
           }
         },
         "ru" : {
@@ -25,14 +25,26 @@
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "%1$@ dokončila %2$@"
+            "state" : "translated",
+            "value" : "%1$@ urobila prax: %2$@"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "%1$@ завершила %2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ did her %2$@ practice"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ a fait sa pratique de %2$@"
           }
         }
       }
@@ -379,14 +391,14 @@
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Pour qu'une amie puisse te relancer, et que tu saches quand tes amis pratiquent."
+            "state" : "translated",
+            "value" : "Reçois une notification quand une amie te relance ou quand tes amis pratiquent."
           }
         },
         "pl" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Wtedy znajoma może cię popędzać, a ty dowiesz się, kiedy znajomi praktykują."
+            "state" : "translated",
+            "value" : "Otrzymuj powiadomienia, gdy znajoma cię szturchnie lub gdy znajomi praktykują."
           }
         },
         "ru" : {
@@ -397,14 +409,20 @@
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Potom ťa priateľka môže postrčiť a dozvieš sa, keď priatelia cvičia."
+            "state" : "translated",
+            "value" : "Dostávaj upozornenia, keď do teba priateľka štuchne alebo keď priatelia cvičia."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Тоді подруга зможе вас підганяти, а ви дізнаєтеся, коли друзі практикують."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Get notified when a friend pokes you or when friends practise."
           }
         }
       }

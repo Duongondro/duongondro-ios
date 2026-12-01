@@ -13,8 +13,8 @@
         },
         "pl" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "%1$@ ukończył %2$@"
+            "state" : "translated",
+            "value" : "%1$@ wykonał praktykę: %2$@"
           }
         },
         "ru" : {
@@ -25,14 +25,26 @@
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "%1$@ dokončil %2$@"
+            "state" : "translated",
+            "value" : "%1$@ urobil prax: %2$@"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "%1$@ завершив %2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ did his %2$@ practice"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ a fait sa pratique de %2$@"
           }
         }
       }
@@ -235,8 +247,26 @@
       "localizations" : {
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Pour qu'un ami puisse te relancer, et que tu saches quand tes amis pratiquent."
+            "state" : "translated",
+            "value" : "Reçois une notification quand un ami te relance ou quand tes amis pratiquent."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Get notified when a friend pokes you or when friends practise."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otrzymuj powiadomienia, gdy znajomy cię szturchnie lub gdy znajomi praktykują."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dostávaj upozornenia, keď do teba priateľ štuchne alebo keď priatelia cvičia."
           }
         }
       }

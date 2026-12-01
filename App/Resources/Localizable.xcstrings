@@ -21,14 +21,14 @@
         },
         "en" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$@ finished %2$@"
+            "state" : "translated",
+            "value" : "%1$@ did their %2$@ practice"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "%1$@ a terminé %2$@"
+            "state" : "translated",
+            "value" : "%1$@ a fait sa pratique de %2$@"
           }
         },
         "hu" : {
@@ -39,8 +39,8 @@
         },
         "pl" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "%1$@ ukończył(a) %2$@"
+            "state" : "translated",
+            "value" : "%1$@ wykonał(a) praktykę: %2$@"
           }
         },
         "ru" : {
@@ -51,8 +51,8 @@
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "%1$@ dokončil(a) %2$@"
+            "state" : "translated",
+            "value" : "%1$@ urobil(a) prax: %2$@"
           }
         },
         "uk" : {
@@ -2909,8 +2909,8 @@
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Un nouveau téléphone reprend là où celui-ci s'est arrêté"
+            "state" : "translated",
+            "value" : "Synchronise ta progression entre tes téléphones"
           }
         },
         "hu" : {
@@ -2921,8 +2921,8 @@
         },
         "pl" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Nowy telefon zaczyna tam, gdzie skończył ten"
+            "state" : "translated",
+            "value" : "Synchronizuj postępy między telefonami"
           }
         },
         "ru" : {
@@ -2933,14 +2933,20 @@
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Nový telefón naváže tam, kde tento skončil"
+            "state" : "translated",
+            "value" : "Synchronizuj pokrok medzi telefónmi"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Новий телефон продовжить з того місця, де зупинився цей"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sync your progress across phones"
           }
         }
       }
@@ -2967,8 +2973,8 @@
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Un nom tiré au hasard, pour que tes amis puissent te reconnaître. Garde-le ou change-le."
+            "state" : "translated",
+            "value" : "Nous t'avons choisi un nom au hasard. Garde-le ou change-le."
           }
         },
         "hu" : {
@@ -2979,8 +2985,8 @@
         },
         "pl" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Losowe imię, żeby znajomi mogli cię rozpoznać. Zostaw je albo zmień."
+            "state" : "translated",
+            "value" : "Wybraliśmy dla Ciebie losowe imię. Zostaw je albo zmień."
           }
         },
         "ru" : {
@@ -2991,14 +2997,20 @@
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Náhodné meno, aby ťa priatelia rozoznali. Nechaj si ho, alebo ho zmeň."
+            "state" : "translated",
+            "value" : "Vybrali sme pre teba náhodné meno. Nechaj si ho alebo ho zmeň."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Випадкове ім’я, щоб друзі могли вас розрізняти. Залиште його або змініть."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "We picked a random name for you. Keep it or change it."
           }
         }
       }
@@ -3368,8 +3380,8 @@
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "En acceptant, vous devenez ami(e)s : chacun voit les séries publiques de l'autre, jamais ses décomptes."
+            "state" : "translated",
+            "value" : "Vous verrez chacun les séries publiques de l'autre, jamais les compteurs."
           }
         },
         "hu" : {
@@ -3380,8 +3392,8 @@
         },
         "pl" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Po przyjęciu zostajecie znajomymi: każde z was widzi publiczne serie drugiej osoby, ale nigdy liczby."
+            "state" : "translated",
+            "value" : "Po przyjęciu będziecie widzieć swoje publiczne serie, nigdy liczb powtórzeń."
           }
         },
         "ru" : {
@@ -3392,8 +3404,8 @@
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Prijatím sa stanete priateľmi: každý vidí verejné série toho druhého, nikdy nie počty."
+            "state" : "translated",
+            "value" : "Budete si navzájom vidieť verejné série, nikdy nie počty."
           }
         },
         "uk" : {
@@ -3406,6 +3418,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Al aceptar, los dos se hacen amigos: cada uno ve las rachas públicas del otro, nunca los conteos."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You and your friend will see each other's public streaks, never counts."
           }
         }
       }
@@ -3658,8 +3676,8 @@
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ajouter un(e) ami(e)"
+            "state" : "translated",
+            "value" : "Partager ton code"
           }
         },
         "hu" : {
@@ -3670,8 +3688,8 @@
         },
         "pl" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Dodaj znajomego"
+            "state" : "translated",
+            "value" : "Udostępnij swój kod"
           }
         },
         "ru" : {
@@ -3682,8 +3700,8 @@
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Pridať priateľa"
+            "state" : "translated",
+            "value" : "Zdieľať svoj kód"
           }
         },
         "uk" : {
@@ -3696,6 +3714,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Añadir un amigo"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share your code"
           }
         }
       }
@@ -4006,8 +4030,8 @@
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ajouter un(e) ami(e)"
+            "state" : "translated",
+            "value" : "Partager ton code"
           }
         },
         "hu" : {
@@ -4018,8 +4042,8 @@
         },
         "pl" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Dodaj znajomego"
+            "state" : "translated",
+            "value" : "Udostępnij swój kod"
           }
         },
         "ru" : {
@@ -4030,8 +4054,8 @@
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Pridať priateľa"
+            "state" : "translated",
+            "value" : "Zdieľať svoj kód"
           }
         },
         "uk" : {
@@ -4044,6 +4068,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Añadir amigo"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share your code"
           }
         }
       }
@@ -4354,8 +4384,8 @@
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Les quatre parties, 111 111 chacune. Les tours suivants viennent plus tard."
+            "state" : "translated",
+            "value" : "Les quatre parties, 111 111 chacune."
           }
         },
         "hu" : {
@@ -4366,8 +4396,8 @@
         },
         "pl" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Wszystkie cztery części, po 111 111 każda. Kolejne rundy dopiero później."
+            "state" : "translated",
+            "value" : "Wszystkie cztery części, po 111 111 każda."
           }
         },
         "ru" : {
@@ -4378,8 +4408,8 @@
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Všetky štyri časti, každá 111 111. Opakované kolá prídu neskôr."
+            "state" : "translated",
+            "value" : "Všetky štyri časti, každá po 111 111."
           }
         },
         "uk" : {
@@ -4392,6 +4422,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Las cuatro partes, 111,111 cada una. Las rondas de repetición vienen después."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All four parts, 111,111 each."
           }
         }
       }
@@ -4534,8 +4570,8 @@
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Un compte dans une app de pratique bouddhiste dit quelque chose de tes convictions, ce que le RGPD traite comme une catégorie particulière de données. Le serveur conserve ton compte : tes clés d'accès, et ton e-mail si tu en ajoutes un ; le nom que voient tes amis ; ton nom d'utilisateur et ton genre si tu les indiques ; tes amis ; et tes séries publiques. Tes décomptes restent chiffrés sur tes téléphones."
+            "state" : "translated",
+            "value" : "Comme il s'agit d'une application de pratique bouddhiste, un compte révèle des convictions religieuses (données sensibles selon le RGPD). Le serveur conserve tes clés d'accès, ton e-mail facultatif, ton nom affiché, ton nom d'utilisateur et ton genre facultatifs, tes amis et tes séries publiques. Tes compteurs restent chiffrés de bout en bout."
           }
         },
         "hu" : {
@@ -4546,8 +4582,8 @@
         },
         "pl" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Konto w aplikacji do praktyki buddyjskiej coś mówi o Twoich przekonaniach, które RODO traktuje jako szczególne. Serwer przechowuje Twoje konto: Twoje klucze dostępu oraz e-mail, jeśli go dodasz; imię widoczne dla znajomych; nazwę użytkownika i płeć, jeśli je podasz; Twoich znajomych; oraz publiczne serie. Liczniki pozostają zaszyfrowane na Twoich telefonach."
+            "state" : "translated",
+            "value" : "Ponieważ to aplikacja do praktyki buddyjskiej, założenie konta ujawnia przekonania religijne (dane wrażliwe wg RODO). Serwer przechowuje Twoje klucze dostępu, opcjonalny e-mail, imię, opcjonalną nazwę użytkownika i płeć, znajomych oraz publiczne serie. Twoje liczniki pozostają zaszyfrowane end-to-end."
           }
         },
         "ru" : {
@@ -4558,14 +4594,20 @@
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Účet v aplikácii pre budhistickú prax vypovedá o tvojom presvedčení, ktoré GDPR považuje za osobitné. Server uchováva tvoj účet: tvoje prístupové kľúče a e-mail, ak ho pridáš; meno, ktoré vidia priatelia; používateľské meno a pohlavie, ak ich uvedieš; tvojich priateľov; a tvoje verejné série. Tvoje počty zostávajú zašifrované v tvojich telefónoch."
+            "state" : "translated",
+            "value" : "Keďže ide o aplikáciu na budhistickú prax, účet odhaľuje náboženské presvedčenie (citlivé údaje podľa GDPR). Server uchováva tvoje prístupové kľúče, voliteľný e-mail, meno, voliteľné používateľské meno a pohlavie, priateľov a verejné série. Tvoje počty zostávajú šifrované end-to-end."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Обліковий запис у застосунку для буддійської практики говорить про ваші переконання, а GDPR відносить їх до особливої категорії. Сервер зберігає ваш обліковий запис: ваші ключі доступу та пошту, якщо ви її додасте; ім’я, яке бачать друзі; ім’я користувача і стать, якщо ви їх вкажете; ваших друзів; і публічні серії. Ваші лічильники залишаються зашифрованими на ваших телефонах."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Because this is a Buddhist practice app, having an account reveals religious beliefs (special category data under GDPR). The server stores your passkeys, optional email, display name, optional username and gender, friends, and public streaks. Your practice counts stay end-to-end encrypted."
           }
         }
       }
@@ -4586,8 +4628,8 @@
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Un rappel le soir quand une série est menacée. Il est programmé sur ce téléphone ; rien n'en sort."
+            "state" : "translated",
+            "value" : "Un rappel le soir lorsqu'une série est en danger. Enregistré uniquement sur ce téléphone."
           }
         },
         "hu" : {
@@ -4598,8 +4640,8 @@
         },
         "pl" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Wieczorne przypomnienie, gdy seria jest zagrożona. Jest ustawiane na tym telefonie i nic go nie opuszcza."
+            "state" : "translated",
+            "value" : "Wieczorne przypomnienie, gdy seria jest zagrożona. Zapisane tylko na tym telefonie."
           }
         },
         "ru" : {
@@ -4610,8 +4652,8 @@
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Večerné pripomenutie, keď je séria v ohrození. Plánuje sa v tomto telefóne; nič z neho neodchádza."
+            "state" : "translated",
+            "value" : "Večerná pripomienka, keď je séria v ohrození. Uložené iba v tomto telefóne."
           }
         },
         "uk" : {
@@ -4624,6 +4666,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Un recordatorio por la tarde cuando tu racha está en riesgo. Se programa en este teléfono; nada sale de él."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "An evening reminder when a streak is at risk. Stored only on this phone."
           }
         }
       }
@@ -4644,8 +4692,8 @@
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Une heure avant ton heure de pratique habituelle, apprise sur ce téléphone à partir des deux dernières semaines."
+            "state" : "translated",
+            "value" : "Une heure avant ton heure habituelle de pratique, d'après les deux dernières semaines."
           }
         },
         "hu" : {
@@ -4656,8 +4704,8 @@
         },
         "pl" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Godzinę przed porą, o której zwykle praktykujesz. Telefon uczy się jej z ostatnich dwóch tygodni."
+            "state" : "translated",
+            "value" : "Godzinę przed Twoją zwykłą porą praktyki, na podstawie ostatnich dwóch tygodni."
           }
         },
         "ru" : {
@@ -4668,8 +4716,8 @@
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Hodinu predtým, ako zvyčajne cvičíš. Telefón sa to učí z posledných dvoch týždňov."
+            "state" : "translated",
+            "value" : "Hodinu pred tvojím obvyklým časom praxe, na základe posledných dvoch týždňov."
           }
         },
         "uk" : {
@@ -4682,6 +4730,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Una hora antes de la hora en que sueles practicar, calculada en este teléfono con las últimas dos semanas."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "An hour before your usual practice time, based on the last two weeks."
           }
         }
       }
@@ -5114,8 +5168,8 @@
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Avant de te déconnecter ici, termine ton code de récupération : sans lui, tes décomptes ne pourraient pas revenir."
+            "state" : "translated",
+            "value" : "Confirme ton code de récupération avant de te déconnecter, sinon tu ne pourras pas restaurer tes compteurs."
           }
         },
         "hu" : {
@@ -5126,8 +5180,8 @@
         },
         "pl" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Zanim się tu wylogujesz, dokończ kod odzyskiwania: bez niego Twoje liczby nie mogłyby wrócić."
+            "state" : "translated",
+            "value" : "Potwierdź kod odzyskiwania przed wylogowaniem, inaczej nie odzyskasz swoich liczników."
           }
         },
         "ru" : {
@@ -5138,14 +5192,20 @@
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Kým sa tu odhlásiš, dokonči obnovovací kód: bez neho by sa tvoje počty nedali vrátiť."
+            "state" : "translated",
+            "value" : "Pred odhlásením potvrď svoj kód na obnovenie, inak nebudeš môcť obnoviť svoje počty."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Перш ніж вийти тут, завершіть код відновлення: без нього ваші підрахунки не повернути."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confirm your recovery code before signing out, or you won't be able to restore your counts."
           }
         }
       }
@@ -5172,8 +5232,8 @@
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Avant d'enregistrer quoi que ce soit"
+            "state" : "translated",
+            "value" : "Confidentialité et consentement"
           }
         },
         "hu" : {
@@ -5184,8 +5244,8 @@
         },
         "pl" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Zanim cokolwiek zapiszemy"
+            "state" : "translated",
+            "value" : "Prywatność i zgoda"
           }
         },
         "ru" : {
@@ -5196,14 +5256,20 @@
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Skôr než niečo uložíme"
+            "state" : "translated",
+            "value" : "Súkromie a súhlas"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Перш ніж щось зберігати"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privacy & consent"
           }
         }
       }
@@ -7203,8 +7269,8 @@
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "L'effacer ici et continuer ? Ce qui en a été synchronisé reste dans ce compte-là."
+            "state" : "translated",
+            "value" : "Effacer les données locales et continuer ? Les données synchronisées restent sur l'autre compte."
           }
         },
         "hu" : {
@@ -7215,8 +7281,8 @@
         },
         "pl" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Usunąć ją tutaj i kontynuować? To, co zostało zsynchronizowane, zostaje w tamtym koncie."
+            "state" : "translated",
+            "value" : "Usunąć lokalne dane i kontynuować? Zsynchronizowane dane zostaną na tamtym koncie."
           }
         },
         "ru" : {
@@ -7227,14 +7293,20 @@
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Zmazať ju tu a pokračovať? Čo z nej bolo synchronizované, zostane v tom účte."
+            "state" : "translated",
+            "value" : "Vymazať lokálne údaje a pokračovať? Synchronizované údaje zostanú v druhom účte."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Стерти її тут і продовжити? Те, що було синхронізовано, лишиться в тому обліковому записі."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erase local data and continue? Synced data stays in the other account."
           }
         }
       }
@@ -7313,8 +7385,8 @@
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Toutes les personnes qui ont contribué aux dépôts de l'app, du serveur, du design ou Android, par nombre de commits décroissant. Généré à partir de l'historique git lors de la compilation de l'app."
+            "state" : "translated",
+            "value" : "Toutes les personnes ayant contribué aux dépôts Duongöndro, par nombre de commits. Généré depuis l'historique git à la compilation."
           }
         },
         "hu" : {
@@ -7325,8 +7397,8 @@
         },
         "pl" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Wszyscy, którzy wnieśli zmiany do repozytoriów aplikacji, serwera, projektu lub Androida, od największej liczby commitów. Generowane z historii git podczas budowania aplikacji."
+            "state" : "translated",
+            "value" : "Wszyscy, którzy wnieśli wkład w repozytoria Duongöndro, od największej liczby commitów. Wygenerowane z historii git podczas budowania."
           }
         },
         "ru" : {
@@ -7337,8 +7409,8 @@
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Všetci, ktorí prispeli do repozitárov aplikácie, servera, dizajnu alebo Androidu, od najviac commitov. Generuje sa z histórie gitu pri zostavení aplikácie."
+            "state" : "translated",
+            "value" : "Všetci, ktorí prispeli do repozitárov Duongöndro, podľa počtu commitov. Vygenerované z histórie git pri zostavení."
           }
         },
         "uk" : {
@@ -7351,6 +7423,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Todas las personas que hicieron commits en los repositorios de la app, el servidor, el diseño o Android, empezando por quien más hizo. Se genera a partir del historial de git al compilar la app."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Everyone who contributed to the Duongöndro repositories, most commits first. Generated from git history at build time."
           }
         }
       }
@@ -7811,8 +7889,8 @@
         },
         "en" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "%1$@ just did their %2$@ · day %3$@"
+            "state" : "translated",
+            "value" : "%1$@ did their %2$@ practice · day %3$@"
           }
         },
         "es" : {
@@ -7823,8 +7901,8 @@
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "%1$@ vient de faire %2$@ · jour %3$@"
+            "state" : "translated",
+            "value" : "%1$@ a fait sa pratique de %2$@ · jour %3$@"
           }
         },
         "hu" : {
@@ -7835,8 +7913,8 @@
         },
         "pl" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "%1$@ właśnie ukończył(a) %2$@ · dzień %3$@"
+            "state" : "translated",
+            "value" : "%1$@ wykonał(a) praktykę: %2$@ · dzień %3$@"
           }
         },
         "ru" : {
@@ -7847,8 +7925,8 @@
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "%1$@ práve dokončil(a) %2$@ · deň %3$@"
+            "state" : "translated",
+            "value" : "%1$@ urobil(a) prax: %2$@ · deň %3$@"
           }
         },
         "uk" : {
@@ -7877,8 +7955,8 @@
         },
         "en" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "%1$@ just did her %2$@ · day %3$@"
+            "state" : "translated",
+            "value" : "%1$@ did her %2$@ practice · day %3$@"
           }
         },
         "es" : {
@@ -7889,8 +7967,8 @@
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "%1$@ vient de faire %2$@ · jour %3$@"
+            "state" : "translated",
+            "value" : "%1$@ a fait sa pratique de %2$@ · jour %3$@"
           }
         },
         "hu" : {
@@ -7901,8 +7979,8 @@
         },
         "pl" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "%1$@ właśnie ukończyła %2$@ · dzień %3$@"
+            "state" : "translated",
+            "value" : "%1$@ wykonała praktykę: %2$@ · dzień %3$@"
           }
         },
         "ru" : {
@@ -7913,8 +7991,8 @@
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "%1$@ práve dokončila %2$@ · deň %3$@"
+            "state" : "translated",
+            "value" : "%1$@ urobila prax: %2$@ · deň %3$@"
           }
         },
         "uk" : {
@@ -7943,8 +8021,8 @@
         },
         "en" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "%1$@ just did his %2$@ · day %3$@"
+            "state" : "translated",
+            "value" : "%1$@ did his %2$@ practice · day %3$@"
           }
         },
         "es" : {
@@ -7955,8 +8033,8 @@
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "%1$@ vient de faire %2$@ · jour %3$@"
+            "state" : "translated",
+            "value" : "%1$@ a fait sa pratique de %2$@ · jour %3$@"
           }
         },
         "hu" : {
@@ -7967,8 +8045,8 @@
         },
         "pl" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "%1$@ właśnie ukończył %2$@ · dzień %3$@"
+            "state" : "translated",
+            "value" : "%1$@ wykonał praktykę: %2$@ · dzień %3$@"
           }
         },
         "ru" : {
@@ -7979,8 +8057,8 @@
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "%1$@ práve dokončil %2$@ · deň %3$@"
+            "state" : "translated",
+            "value" : "%1$@ urobil prax: %2$@ · deň %3$@"
           }
         },
         "uk" : {
@@ -8207,8 +8285,8 @@
         },
         "en" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "A friend just did their %1$@ · day %2$@"
+            "state" : "translated",
+            "value" : "A friend did their %1$@ practice · day %2$@"
           }
         },
         "es" : {
@@ -8219,8 +8297,8 @@
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Un(e) ami(e) vient de faire %1$@ · jour %2$@"
+            "state" : "translated",
+            "value" : "Un(e) ami(e) a fait sa pratique de %1$@ · jour %2$@"
           }
         },
         "hu" : {
@@ -8231,8 +8309,8 @@
         },
         "pl" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Znajomy właśnie ukończył %1$@ · dzień %2$@"
+            "state" : "translated",
+            "value" : "Znajomy wykonał praktykę: %1$@ · dzień %2$@"
           }
         },
         "ru" : {
@@ -8243,8 +8321,8 @@
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Priateľ práve dokončil %1$@ · deň %2$@"
+            "state" : "translated",
+            "value" : "Priateľ urobil prax: %1$@ · deň %2$@"
           }
         },
         "uk" : {
@@ -8273,8 +8351,8 @@
         },
         "en" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "A friend just did her %1$@ · day %2$@"
+            "state" : "translated",
+            "value" : "A friend did her %1$@ practice · day %2$@"
           }
         },
         "es" : {
@@ -8285,8 +8363,8 @@
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Une amie vient de faire %1$@ · jour %2$@"
+            "state" : "translated",
+            "value" : "Une amie a fait sa pratique de %1$@ · jour %2$@"
           }
         },
         "hu" : {
@@ -8297,8 +8375,8 @@
         },
         "pl" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Znajoma właśnie ukończyła %1$@ · dzień %2$@"
+            "state" : "translated",
+            "value" : "Znajoma wykonała praktykę: %1$@ · dzień %2$@"
           }
         },
         "ru" : {
@@ -8309,8 +8387,8 @@
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Priateľka práve dokončila %1$@ · deň %2$@"
+            "state" : "translated",
+            "value" : "Priateľka urobila prax: %1$@ · deň %2$@"
           }
         },
         "uk" : {
@@ -8339,8 +8417,8 @@
         },
         "en" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "A friend just did his %1$@ · day %2$@"
+            "state" : "translated",
+            "value" : "A friend did his %1$@ practice · day %2$@"
           }
         },
         "es" : {
@@ -8351,8 +8429,8 @@
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Un ami vient de faire %1$@ · jour %2$@"
+            "state" : "translated",
+            "value" : "Un ami a fait sa pratique de %1$@ · jour %2$@"
           }
         },
         "hu" : {
@@ -8363,8 +8441,8 @@
         },
         "pl" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Znajomy właśnie ukończył %1$@ · dzień %2$@"
+            "state" : "translated",
+            "value" : "Znajomy wykonał praktykę: %1$@ · dzień %2$@"
           }
         },
         "ru" : {
@@ -8375,8 +8453,8 @@
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Priateľ práve dokončil %1$@ · deň %2$@"
+            "state" : "translated",
+            "value" : "Priateľ urobil prax: %1$@ · deň %2$@"
           }
         },
         "uk" : {
@@ -9928,8 +10006,8 @@
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "J'en suis à un tour suivant"
+            "state" : "translated",
+            "value" : "Ce n'est pas mon premier tour"
           }
         },
         "hu" : {
@@ -9940,8 +10018,8 @@
         },
         "pl" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Robię późniejszą rundę"
+            "state" : "translated",
+            "value" : "To nie moja pierwsza runda"
           }
         },
         "ru" : {
@@ -9952,8 +10030,8 @@
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Robím neskoršie kolo"
+            "state" : "translated",
+            "value" : "Toto nie je moje prvé kolo"
           }
         },
         "uk" : {
@@ -9966,6 +10044,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Voy en una ronda posterior"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not my first round"
           }
         }
       }
@@ -10050,8 +10134,8 @@
         },
         "pl" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Nie będzie już cię logować, a wszędzie, gdzie jest teraz zalogowany, nastąpi wylogowanie, także na tym telefonie. Sam klucz zostaje w menedżerze haseł, dopóki go tam nie usuniesz."
+            "state" : "translated",
+            "value" : "Ten klucz dostępu przestanie działać i wyloguje urządzenia, które z niego korzystają, w tym ten telefon. Usuń go osobno z menedżera haseł."
           }
         },
         "cs" : {
@@ -10062,8 +10146,8 @@
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Už ťa nebude prihlasovať a všade, kde je teraz prihlásený, dôjde k odhláseniu, aj v tomto telefóne. Samotný kľúč zostane v správcovi hesiel, kým ho tam nevymažeš."
+            "state" : "translated",
+            "value" : "Tento prístupový kľúč prestane fungovať a odhlási zariadenia, ktoré ho používajú, vrátane tohto telefónu. Z manažéra hesiel ho odstráň samostatne."
           }
         },
         "hu" : {
@@ -10080,8 +10164,14 @@
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Elle ne pourra plus te connecter, et partout où elle est connectée, tu seras déconnecté(e), sur ce téléphone aussi. La clé elle-même reste dans ton gestionnaire de mots de passe tant que tu ne l'y supprimes pas."
+            "state" : "translated",
+            "value" : "Cette clé d'accès ne fonctionnera plus et déconnectera les appareils qui l'utilisent, y compris ce téléphone. Supprime-la séparément de ton gestionnaire de mots de passe."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This passkey will stop working and sign out devices using it, including this phone. Delete it from your password manager separately."
           }
         }
       }
@@ -10108,8 +10198,8 @@
         },
         "pl" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Nie będzie już cię logować, a wszędzie, gdzie jest teraz zalogowany, nastąpi wylogowanie. Sam klucz zostaje w menedżerze haseł, dopóki go tam nie usuniesz."
+            "state" : "translated",
+            "value" : "Ten klucz dostępu przestanie działać i wyloguje urządzenia, które z niego korzystają. Usuń go osobno z menedżera haseł."
           }
         },
         "cs" : {
@@ -10120,8 +10210,8 @@
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Už ťa nebude prihlasovať a všade, kde je teraz prihlásený, dôjde k odhláseniu. Samotný kľúč zostane v správcovi hesiel, kým ho tam nevymažeš."
+            "state" : "translated",
+            "value" : "Tento prístupový kľúč prestane fungovať a odhlási zariadenia, ktoré ho používajú. Z manažéra hesiel ho odstráň samostatne."
           }
         },
         "hu" : {
@@ -10138,8 +10228,14 @@
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Elle ne pourra plus te connecter, et partout où elle est connectée, tu seras déconnecté(e). La clé elle-même reste dans ton gestionnaire de mots de passe tant que tu ne l'y supprimes pas."
+            "state" : "translated",
+            "value" : "Cette clé d'accès ne fonctionnera plus et déconnectera les appareils qui l'utilisent. Supprime-la séparément de ton gestionnaire de mots de passe."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This passkey will stop working and sign out devices using it. Delete it from your password manager separately."
           }
         }
       }
@@ -10625,8 +10721,8 @@
         },
         "en" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Let friends nag you"
+            "state" : "translated",
+            "value" : "Friend notifications"
           }
         },
         "es" : {
@@ -10637,8 +10733,8 @@
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Laisse tes amis te relancer"
+            "state" : "translated",
+            "value" : "Notifications d'amis"
           }
         },
         "hu" : {
@@ -10649,8 +10745,8 @@
         },
         "pl" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Pozwól znajomym cię popędzać"
+            "state" : "translated",
+            "value" : "Powiadomienia od znajomych"
           }
         },
         "ru" : {
@@ -10661,8 +10757,8 @@
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Nechaj sa priateľmi postrčiť"
+            "state" : "translated",
+            "value" : "Upozornenia od priateľov"
           }
         },
         "uk" : {
@@ -11741,8 +11837,8 @@
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Impossible de créer de nouveaux comptes pour le moment. Réessaie plus tard, ou continue de pratiquer sur ce téléphone."
+            "state" : "translated",
+            "value" : "Les inscriptions sont temporairement indisponibles. Réessaie plus tard ou continue en local."
           }
         },
         "hu" : {
@@ -11753,8 +11849,8 @@
         },
         "pl" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Nowych kont nie można teraz zakładać. Spróbuj później albo ćwicz dalej na tym telefonie."
+            "state" : "translated",
+            "value" : "Rejestracja jest chwilowo niedostępna. Spróbuj później albo korzystaj z aplikacji lokalnie."
           }
         },
         "ru" : {
@@ -11765,14 +11861,20 @@
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Nové účty sa teraz nedajú zakladať. Skús to neskôr, alebo ďalej cvič v tomto telefóne."
+            "state" : "translated",
+            "value" : "Registrácie sú dočasne nedostupné. Skús to neskôr alebo používaj aplikáciu lokálne."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Зараз не можна створити новий обліковий запис. Спробуйте пізніше або практикуйте далі на цьому телефоні."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sign-ups are temporarily unavailable. Try again later, or keep using the app locally."
           }
         }
       }
@@ -11851,8 +11953,8 @@
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ensuite, nous te demanderons deux de ces groupes, pour vérifier."
+            "state" : "translated",
+            "value" : "Ensuite, tu confirmeras deux groupes de ce code."
           }
         },
         "hu" : {
@@ -11863,8 +11965,8 @@
         },
         "pl" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Dla pewności poprosimy zaraz o dwie z tych grup."
+            "state" : "translated",
+            "value" : "Zaraz potwierdzisz dwie grupy z tego kodu."
           }
         },
         "ru" : {
@@ -11875,8 +11977,8 @@
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Potom sa ťa spýtame na dve z týchto skupín, aby sme si boli istí."
+            "state" : "translated",
+            "value" : "Potom potvrdíš dve skupiny z tohto kódu."
           }
         },
         "uk" : {
@@ -11889,6 +11991,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "A continuación te pediremos dos de estos grupos, para estar seguros."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Next, you'll confirm two groups from this code."
           }
         }
       }
@@ -11915,8 +12023,8 @@
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ensuite, nous te demanderons deux de ces groupes, pour vérifier. O et 0, I et 1 se valent."
+            "state" : "translated",
+            "value" : "Ensuite, tu confirmeras deux groupes de ce code. O/0 et I/1 sont interchangeables."
           }
         },
         "hu" : {
@@ -11927,8 +12035,8 @@
         },
         "pl" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Zaraz poprosimy o dwie z tych grup, dla pewności. O i 0 oraz I i 1 traktujemy jak to samo."
+            "state" : "translated",
+            "value" : "Zaraz potwierdzisz dwie grupy z tego kodu. O/0 i I/1 są wymienne."
           }
         },
         "ru" : {
@@ -11939,14 +12047,20 @@
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Potom sa ťa opýtame na dve z týchto skupín, pre istotu. O a 0, I a 1 sa berú ako to isté."
+            "state" : "translated",
+            "value" : "Potom potvrdíš dve skupiny z tohto kódu. O/0 a I/1 sú zameniteľné."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Далі ми попросимо дві з цих груп, для перевірки. O і 0, I і 1 вважаються однаковими."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Next, you'll confirm two groups from this code. O/0 and I/1 are interchangeable."
           }
         }
       }
@@ -12904,8 +13018,8 @@
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Me relancer à mon heure habituelle"
+            "state" : "translated",
+            "value" : "Me rappeler à mon heure habituelle"
           }
         },
         "hu" : {
@@ -12916,7 +13030,7 @@
         },
         "pl" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Przypomnij o mojej zwykłej porze"
           }
         },
@@ -12928,7 +13042,7 @@
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Pripomenúť v mojom obvyklom čase"
           }
         },
@@ -12942,6 +13056,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Avisarme a mi hora habitual"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remind me at my usual time"
           }
         }
       }
@@ -13435,8 +13555,8 @@
         },
         "en" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "%1$@ poked you. Time to sit down?"
+            "state" : "translated",
+            "value" : "%1$@ poked you. Time for a session?"
           }
         },
         "es" : {
@@ -13447,8 +13567,8 @@
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "%1$@ te relance. Et si tu t'asseyais ?"
+            "state" : "translated",
+            "value" : "%1$@ te relance. C'est l'heure d'une session ?"
           }
         },
         "hu" : {
@@ -13459,8 +13579,8 @@
         },
         "pl" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "%1$@ cię szturcha. Czas usiąść do praktyki?"
+            "state" : "translated",
+            "value" : "%1$@ cię szturcha. Czas na praktykę?"
           }
         },
         "ru" : {
@@ -13471,8 +13591,8 @@
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "%1$@ do teba štuchá. Nesadneš si k meditácii?"
+            "state" : "translated",
+            "value" : "%1$@ do teba štuchá. Čas na prax?"
           }
         },
         "uk" : {
@@ -13501,8 +13621,8 @@
         },
         "en" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "%1$@ poked you. Time to sit down?"
+            "state" : "translated",
+            "value" : "%1$@ poked you. Time for a session?"
           }
         },
         "es" : {
@@ -13513,8 +13633,8 @@
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "%1$@ te relance. Et si tu t'asseyais ?"
+            "state" : "translated",
+            "value" : "%1$@ te relance. C'est l'heure d'une session ?"
           }
         },
         "hu" : {
@@ -13525,8 +13645,8 @@
         },
         "pl" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "%1$@ cię szturchnęła. Czas usiąść do praktyki?"
+            "state" : "translated",
+            "value" : "%1$@ cię szturchnęła. Czas na praktykę?"
           }
         },
         "ru" : {
@@ -13537,8 +13657,8 @@
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "%1$@ do teba štuchla. Nesadneš si k meditácii?"
+            "state" : "translated",
+            "value" : "%1$@ do teba štuchla. Čas na prax?"
           }
         },
         "uk" : {
@@ -13567,8 +13687,8 @@
         },
         "en" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "%1$@ poked you. Time to sit down?"
+            "state" : "translated",
+            "value" : "%1$@ poked you. Time for a session?"
           }
         },
         "es" : {
@@ -13579,8 +13699,8 @@
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "%1$@ te relance. Et si tu t'asseyais ?"
+            "state" : "translated",
+            "value" : "%1$@ te relance. C'est l'heure d'une session ?"
           }
         },
         "hu" : {
@@ -13591,8 +13711,8 @@
         },
         "pl" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "%1$@ cię szturchnął. Czas usiąść do praktyki?"
+            "state" : "translated",
+            "value" : "%1$@ cię szturchnął. Czas na praktykę?"
           }
         },
         "ru" : {
@@ -13603,8 +13723,8 @@
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "%1$@ do teba štuchol. Nesadneš si k meditácii?"
+            "state" : "translated",
+            "value" : "%1$@ do teba štuchol. Čas na prax?"
           }
         },
         "uk" : {
@@ -13888,8 +14008,8 @@
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Coller un lien d'amitié"
+            "state" : "translated",
+            "value" : "Ajouter un ami par code ou lien"
           }
         },
         "hu" : {
@@ -13900,8 +14020,8 @@
         },
         "pl" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Wklej link z kodem przyjaźni"
+            "state" : "translated",
+            "value" : "Dodaj znajomego przez kod lub link"
           }
         },
         "ru" : {
@@ -13912,8 +14032,8 @@
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Vložiť odkaz s kódom priateľstva"
+            "state" : "translated",
+            "value" : "Pridať priateľa kódom alebo odkazom"
           }
         },
         "uk" : {
@@ -13926,6 +14046,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Pegar un enlace de amistad"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add a friend by code or link"
           }
         }
       }
@@ -13946,8 +14072,8 @@
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Coller le lien"
+            "state" : "translated",
+            "value" : "Code ou lien"
           }
         },
         "hu" : {
@@ -13958,8 +14084,8 @@
         },
         "pl" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Wklej link"
+            "state" : "translated",
+            "value" : "Kod lub link"
           }
         },
         "ru" : {
@@ -13970,8 +14096,8 @@
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Vložiť odkaz"
+            "state" : "translated",
+            "value" : "Kód alebo odkaz"
           }
         },
         "uk" : {
@@ -13984,6 +14110,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Pegar enlace"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Code or link"
           }
         }
       }
@@ -14004,8 +14136,8 @@
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Colle le lien qu'on t'a envoyé."
+            "state" : "translated",
+            "value" : "Colle ou saisis le code ou le lien de ton ami."
           }
         },
         "hu" : {
@@ -14016,8 +14148,8 @@
         },
         "pl" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Wklej link od znajomego."
+            "state" : "translated",
+            "value" : "Wklej lub wpisz kod albo link od znajomego."
           }
         },
         "ru" : {
@@ -14028,8 +14160,8 @@
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Vlož odkaz, ktorý ti poslal priateľ."
+            "state" : "translated",
+            "value" : "Vlož alebo napíš kód či odkaz od priateľa."
           }
         },
         "uk" : {
@@ -14042,6 +14174,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Pega el enlace que te envió tu amigo."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paste or type your friend's code or link."
           }
         }
       }
@@ -17519,8 +17657,8 @@
         },
         "en" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "So %@ can nag you, and you hear when friends practise."
+            "state" : "translated",
+            "value" : "Get notified when %@ pokes you or when friends practise."
           }
         },
         "es" : {
@@ -17531,8 +17669,8 @@
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Pour que %@ puisse te relancer, et que tu saches quand tes amis pratiquent."
+            "state" : "translated",
+            "value" : "Reçois une notification quand %@ te relance ou quand tes amis pratiquent."
           }
         },
         "hu" : {
@@ -17543,8 +17681,8 @@
         },
         "pl" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Wtedy %@ może cię popędzać, a ty dowiesz się, kiedy znajomi praktykują."
+            "state" : "translated",
+            "value" : "Otrzymuj powiadomienia, gdy %@ cię szturchnie lub gdy znajomi praktykują."
           }
         },
         "ru" : {
@@ -17555,8 +17693,8 @@
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Potom ťa %@ môže postrčiť a dozvieš sa, keď priatelia cvičia."
+            "state" : "translated",
+            "value" : "Dostávaj upozornenia, keď do teba %@ štuchne alebo keď priatelia cvičia."
           }
         },
         "uk" : {
@@ -17591,8 +17729,8 @@
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Pour qu'un(e) ami(e) puisse te relancer, et que tu saches quand tes amis pratiquent."
+            "state" : "translated",
+            "value" : "Reçois une notification quand un(e) ami(e) te relance ou quand tes amis pratiquent."
           }
         },
         "hu" : {
@@ -17603,8 +17741,8 @@
         },
         "pl" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Wtedy znajomy może cię popędzać, a ty dowiesz się, kiedy znajomi praktykują."
+            "state" : "translated",
+            "value" : "Otrzymuj powiadomienia, gdy znajomy cię szturchnie lub gdy znajomi praktykują."
           }
         },
         "ru" : {
@@ -17615,14 +17753,20 @@
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Potom ťa priateľ môže postrčiť a dozvieš sa, keď priatelia cvičia."
+            "state" : "translated",
+            "value" : "Dostávaj upozornenia, keď do teba priateľ štuchne alebo keď priatelia cvičia."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Тоді друг зможе вас підганяти, а ви дізнаєтеся, коли друзі практикують."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Get notified when a friend pokes you or when friends practise."
           }
         }
       }
@@ -17701,8 +17845,8 @@
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Quelque chose n'a pas pu être enregistré."
+            "state" : "translated",
+            "value" : "Impossible d'enregistrer les modifications."
           }
         },
         "hu" : {
@@ -17713,8 +17857,8 @@
         },
         "pl" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Czegoś nie udało się zapisać."
+            "state" : "translated",
+            "value" : "Nie udało się zapisać zmian."
           }
         },
         "ru" : {
@@ -17725,8 +17869,8 @@
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Niečo sa nepodarilo uložiť."
+            "state" : "translated",
+            "value" : "Zmeny sa nepodarilo uložiť."
           }
         },
         "uk" : {
@@ -17739,6 +17883,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Algo no se pudo guardar."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't save changes."
           }
         }
       }
@@ -18532,8 +18682,8 @@
         },
         "pl" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Powiadom mnie, gdy praktykują"
+            "state" : "translated",
+            "value" : "Powiadom mnie, gdy praktykuje"
           }
         },
         "ru" : {
@@ -18870,8 +19020,8 @@
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ce code de récupération n'ouvre pas ce compte."
+            "state" : "translated",
+            "value" : "Code de récupération incorrect."
           }
         },
         "hu" : {
@@ -18882,8 +19032,8 @@
         },
         "pl" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ten kod odzyskiwania nie otwiera tego konta."
+            "state" : "translated",
+            "value" : "Nieprawidłowy kod odzyskiwania."
           }
         },
         "ru" : {
@@ -18894,8 +19044,8 @@
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tento obnovovací kód neotvorí tento účet."
+            "state" : "translated",
+            "value" : "Nesprávny kód na obnovenie."
           }
         },
         "uk" : {
@@ -18908,6 +19058,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Ese código de recuperación no abre esta cuenta."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Incorrect recovery code."
           }
         }
       }
@@ -18989,8 +19145,8 @@
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Le code que tu as noté cessera de fonctionner."
+            "state" : "translated",
+            "value" : "Ton ancien code de récupération ne fonctionnera plus."
           }
         },
         "hu" : {
@@ -19001,8 +19157,8 @@
         },
         "pl" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Zapisany wcześniej kod przestanie działać."
+            "state" : "translated",
+            "value" : "Poprzedni kod odzyskiwania przestanie działać."
           }
         },
         "ru" : {
@@ -19013,8 +19169,8 @@
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Kód, ktorý si si zapísal(a), prestane fungovať."
+            "state" : "translated",
+            "value" : "Tvoj predchádzajúci kód na obnovenie prestane fungovať."
           }
         },
         "uk" : {
@@ -19027,6 +19183,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "El código que anotaste deja de funcionar."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your previous recovery code will stop working."
           }
         }
       }
@@ -19527,8 +19689,8 @@
         },
         "pl" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ich klucz się zmienił"
+            "state" : "translated",
+            "value" : "Klucz znajomego się zmienił"
           }
         },
         "ru" : {
@@ -19805,8 +19967,8 @@
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ce code d'amitié ne peut pas être utilisé : il a peut-être expiré ou été retiré."
+            "state" : "translated",
+            "value" : "Ce code d'amitié a expiré ou a été révoqué."
           }
         },
         "hu" : {
@@ -19817,8 +19979,8 @@
         },
         "pl" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tego kodu przyjaźni nie można użyć: mógł wygasnąć lub zostać wycofany."
+            "state" : "translated",
+            "value" : "Ten kod przyjaźni wygasł lub został wycofany."
           }
         },
         "ru" : {
@@ -19829,8 +19991,8 @@
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tento kód priateľstva nemožno použiť: mohol vypršať alebo byť odvolaný."
+            "state" : "translated",
+            "value" : "Platnosť tohto kódu priateľstva vypršala alebo bol odvolaný."
           }
         },
         "uk" : {
@@ -19843,6 +20005,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Este código de amistad no se puede usar: puede haber vencido o haber sido retirado."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This friendship code has expired or been revoked."
           }
         }
       }
@@ -19863,8 +20031,8 @@
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ce code d'amitié n'est pas authentique : il a peut-être été modifié en route, il n'a donc pas été accepté. Demande à ton ami(e) de le renvoyer."
+            "state" : "translated",
+            "value" : "Ce code d'amitié est invalide ou corrompu. Demande-en un nouveau à ton ami."
           }
         },
         "hu" : {
@@ -19875,8 +20043,8 @@
         },
         "pl" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ten kod przyjaźni nie przeszedł weryfikacji, więc nie został przyjęty. Poproś znajomego, aby wysłał go ponownie."
+            "state" : "translated",
+            "value" : "Ten kod przyjaźni jest nieprawidłowy lub uszkodzony. Poproś znajomego o nowy."
           }
         },
         "ru" : {
@@ -19887,8 +20055,8 @@
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tento kód priateľstva sa nedá overiť, preto nebol prijatý. Požiadaj priateľa, aby ho poslal znova."
+            "state" : "translated",
+            "value" : "Tento kód priateľstva je neplatný alebo poškodený. Požiadaj priateľa o nový."
           }
         },
         "uk" : {
@@ -19901,6 +20069,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Este código de amistad no pasó la verificación, así que no se aceptó. Pídele a tu amigo que lo envíe de nuevo."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This friendship code is invalid or corrupted. Ask your friend for a new one."
           }
         }
       }
@@ -20101,8 +20275,8 @@
         },
         "pl" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "To jedyny sposób logowania do Twojego konta, więc zostaje. Najpierw dodaj inny klucz dostępu albo e-mail."
+            "state" : "translated",
+            "value" : "Nie możesz usunąć jedynego sposobu logowania. Najpierw dodaj inny klucz dostępu lub e-mail."
           }
         },
         "cs" : {
@@ -20113,8 +20287,8 @@
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Je to jediný spôsob, ako sa prihlásiť do tvojho účtu, preto zostáva. Najprv pridaj ďalší prístupový kľúč alebo e-mail."
+            "state" : "translated",
+            "value" : "Nemôžeš odstrániť svoj jediný spôsob prihlásenia. Najprv pridaj iný prístupový kľúč alebo e-mail."
           }
         },
         "hu" : {
@@ -20131,8 +20305,14 @@
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "C'est le seul moyen de te connecter à ton compte, donc elle reste. Ajoute d'abord une autre clé d'accès ou une adresse e-mail."
+            "state" : "translated",
+            "value" : "Impossible de supprimer ton seul moyen de connexion. Ajoute d'abord une autre clé d'accès ou un e-mail."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You can't remove your only sign-in method. Add another passkey or an email first."
           }
         }
       }
@@ -20392,8 +20572,8 @@
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ce téléphone contient la pratique d'un autre compte"
+            "state" : "translated",
+            "value" : "Ce téléphone contient les données d'un autre compte"
           }
         },
         "hu" : {
@@ -20404,8 +20584,8 @@
         },
         "pl" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ten telefon ma praktykę z innego konta"
+            "state" : "translated",
+            "value" : "Na tym telefonie są dane innego konta"
           }
         },
         "ru" : {
@@ -20416,14 +20596,20 @@
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "V tomto telefóne je prax z iného účtu"
+            "state" : "translated",
+            "value" : "Tento telefón obsahuje údaje z iného účtu"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "На цьому телефоні практика з іншого облікового запису"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This phone has data from another account"
           }
         }
       }
@@ -22905,8 +23091,8 @@
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Vous ne verrez plus vos séries respectives. Un code d'amitié peut vous rendre de nouveau ami(e)s."
+            "state" : "translated",
+            "value" : "Vous ne verrez plus vos séries respectives. Vous pourrez vous rajouter plus tard."
           }
         },
         "hu" : {
@@ -22917,8 +23103,8 @@
         },
         "pl" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Przestajecie widzieć swoje serie. Kod przyjaźni może ponownie uczynić was znajomymi."
+            "state" : "translated",
+            "value" : "Przestaniecie widzieć swoje serie. Później możecie dodać się ponownie."
           }
         },
         "ru" : {
@@ -22929,8 +23115,8 @@
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Prestanete vidieť svoje série. Kódom priateľstva sa môžete znova stať priateľmi."
+            "state" : "translated",
+            "value" : "Prestanete si vidieť série. Neskôr sa môžete znova pridať."
           }
         },
         "uk" : {
@@ -22943,6 +23129,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Ninguno de los dos verá ya las rachas del otro. Un código de amistad puede volver a haceros amigos."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You'll stop seeing each other's streaks. You can add each other again later."
           }
         }
       }
@@ -22963,8 +23155,8 @@
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "D'habitude, tu t'installes à peu près à cette heure-ci."
+            "state" : "translated",
+            "value" : "Tu pratiques habituellement vers cette heure-ci."
           }
         },
         "hu" : {
@@ -22975,8 +23167,8 @@
         },
         "pl" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Zwykle siadasz do praktyki mniej więcej o tej porze."
+            "state" : "translated",
+            "value" : "Zwykle praktykujesz mniej więcej o tej porze."
           }
         },
         "ru" : {
@@ -22987,8 +23179,8 @@
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Okolo tejto doby si zvyčajne sadáš k meditácii."
+            "state" : "translated",
+            "value" : "Zvyčajne cvičíš približne v tomto čase."
           }
         },
         "uk" : {
@@ -23001,6 +23193,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Sueles sentarte a meditar más o menos a esta hora."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You usually practise around now."
           }
         }
       }
@@ -23021,8 +23219,8 @@
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "D'habitude, tu t'installes pour %@ à peu près à cette heure-ci."
+            "state" : "translated",
+            "value" : "Tu fais habituellement %@ vers cette heure-ci."
           }
         },
         "hu" : {
@@ -23033,8 +23231,8 @@
         },
         "pl" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Zwykle siadasz do praktyki %@ mniej więcej o tej porze."
+            "state" : "translated",
+            "value" : "Zwykle o tej porze praktykujesz: %@."
           }
         },
         "ru" : {
@@ -23045,8 +23243,8 @@
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Na %@ si zvyčajne sadáš okolo tejto doby."
+            "state" : "translated",
+            "value" : "Zvyčajne v tomto čase cvičíš: %@."
           }
         },
         "uk" : {
@@ -23059,6 +23257,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Sueles sentarte a practicar %@ más o menos a esta hora."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You usually do %@ around now."
           }
         }
       }
@@ -23665,8 +23869,8 @@
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ton téléphone propose la clé d'accès que tu as enregistrée. Pas de clé d'accès sur ce téléphone ? Nous t'envoyons un lien et un code par e-mail."
+            "state" : "translated",
+            "value" : "Connecte-toi avec ta clé d'accès enregistrée, ou reçois un lien et un code par e-mail."
           }
         },
         "hu" : {
@@ -23677,8 +23881,8 @@
         },
         "pl" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Telefon zaproponuje zapisany klucz dostępu. Nie ma go na tym telefonie? Wyślemy Ci link i kod e-mailem."
+            "state" : "translated",
+            "value" : "Zaloguj się zapisanym kluczem dostępu albo otrzymaj link i kod logowania e-mailem."
           }
         },
         "ru" : {
@@ -23689,14 +23893,20 @@
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Telefón ponúkne uložený prístupový kľúč. Žiadny kľúč v tomto telefóne? Pošleme ti e-mailom odkaz a kód."
+            "state" : "translated",
+            "value" : "Prihlás sa uloženým prístupovým kľúčom alebo si nechaj poslať odkaz a kód e-mailom."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Телефон запропонує збережений ключ доступу. Немає ключа на цьому телефоні? Ми надішлемо посилання й код на пошту."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sign in with your saved passkey, or get a sign-in link and code by email."
           }
         }
       }
@@ -24189,8 +24399,8 @@
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ta série jusqu'ici compte sur ton propre écran Aujourd'hui. Tes amis ne voient que les jours enregistrés dans l'app."
+            "state" : "translated",
+            "value" : "Les séries importées ne sont visibles que par toi. Tes amis ne voient que les jours suivis dans l'application."
           }
         },
         "hu" : {
@@ -24201,8 +24411,8 @@
         },
         "pl" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Dotychczasowa seria liczy się na Twoim ekranie Dziś. Znajomi widzą wyłącznie dni śledzone w aplikacji."
+            "state" : "translated",
+            "value" : "Zaimportowane serie widzisz tylko Ty. Znajomi widzą wyłącznie dni śledzone w aplikacji."
           }
         },
         "ru" : {
@@ -24213,8 +24423,8 @@
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tvoja doterajšia séria sa počíta na tvojej obrazovke Dnes. Priatelia vidia vždy len dni sledované v aplikácii."
+            "state" : "translated",
+            "value" : "Importované série vidíš len ty. Priatelia vidia iba dni zaznamenané v aplikácii."
           }
         },
         "uk" : {
@@ -24227,6 +24437,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Tu racha hasta ahora cuenta en tu propia pantalla de Hoy. Tus amigos solo ven los días registrados en la app."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Imported streaks are only visible to you. Friends only see days tracked in the app."
           }
         }
       }
@@ -25567,7 +25783,13 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Langue du téléphone : %@"
+            "value" : "Langue du téléphone : %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Phone language: %@"
           }
         }
       }
@@ -25769,7 +25991,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zgłoś uwagi"
+            "value" : "Uwagi"
           }
         },
         "cs" : {
@@ -26001,7 +26223,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "E-mail zaczyna się od"
+            "value" : "W treści e-maila"
           }
         },
         "cs" : {
@@ -26013,7 +26235,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "E-mail začína"
+            "value" : "Zahrnuté v e-maile"
           }
         },
         "hu" : {
@@ -26031,7 +26253,13 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "L’e-mail commence par"
+            "value" : "Inclus dans l'e-mail"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Included in the email"
           }
         }
       }
