@@ -2,35 +2,20 @@ import XCTest
 @testable import DuongondroCore
 
 final class CoreTests: XCTestCase {
-    func testCatalogueGates() {
-        let beginner = Catalogue.available(finishedNgondro: false, finishedShortRefuge: false).map(\.id)
+    func testOnlyThe8thKarmapaWaitsForNgondro() {
+        let beginner = Catalogue.available(finishedNgondro: false).map(\.id)
         XCTAssertTrue(beginner.contains("short-refuge"))
-        XCTAssertFalse(beginner.contains("dorje-sempa"))
+        XCTAssertTrue(["refuge", "dorje-sempa", "mandala", "guru-yoga"].allSatisfy { beginner.contains($0) }, "ngöndro is open to everyone")
+        XCTAssertTrue(beginner.contains("16th-karmapa"))
         XCTAssertFalse(beginner.contains("8th-karmapa"))
-        XCTAssertTrue(beginner.contains("16th-karmapa"), "open from the first day")
-
-        let inNgondro = Catalogue.available(finishedNgondro: false, finishedShortRefuge: true).map(\.id)
-        XCTAssertTrue(inNgondro.contains("dorje-sempa"))
-        XCTAssertTrue(inNgondro.contains("mandala"))
-        XCTAssertFalse(inNgondro.contains("8th-karmapa"))
-        XCTAssertTrue(inNgondro.contains("short-refuge"), "short refuge stays open: we don't judge")
-
-        let done = Catalogue.available(finishedNgondro: true, finishedShortRefuge: true).map(\.id)
-        XCTAssertTrue(done.contains("8th-karmapa"))
-        XCTAssertTrue(done.contains("dorje-sempa"), "repeat rounds stay available")
-        XCTAssertTrue(done.contains("short-refuge"))
+        XCTAssertEqual(Catalogue.available(finishedNgondro: true).map(\.id), Catalogue.builtIn.map(\.id))
     }
 
-    /// duongondro-android#25: a phone signed in to an account (no onboarding answers) tracking Diamond Mind.
-    func testTrackingAPracticeOpensItsGate() {
-        let signedIn = Catalogue.available(finishedNgondro: false, finishedShortRefuge: false,
-                                           tracked: ["short-refuge", "dorje-sempa"]).map(\.id)
-        XCTAssertTrue(signedIn.contains("refuge"), "the rest of ngöndro is offered")
-        XCTAssertFalse(signedIn.contains("8th-karmapa"))
-        let after = Catalogue.available(finishedNgondro: false, finishedShortRefuge: false, tracked: ["8th-karmapa"]).map(\.id)
-        XCTAssertTrue(after.contains("guru-yoga"), "the 8th Karmapa means ngöndro is done")
-        let custom = Catalogue.available(finishedNgondro: false, finishedShortRefuge: false, tracked: ["my-own-practice"]).map(\.id)
-        XCTAssertFalse(custom.contains("refuge"), "a custom practice opens nothing")
+    /// duongondro-android#25: a phone signed in to an account skips the question; what it tracks counts.
+    func testTracking8thKarmapaCountsAsFinishedNgondro() {
+        XCTAssertTrue(Catalogue.available(finishedNgondro: false, tracked: ["8th-karmapa"]).map(\.id).contains("8th-karmapa"))
+        XCTAssertFalse(Catalogue.available(finishedNgondro: false, tracked: ["guru-yoga"]).map(\.id).contains("8th-karmapa"),
+                       "a ngöndro part does not")
     }
 
     func testKarmapaMeditationsStartStreakOnly() {
