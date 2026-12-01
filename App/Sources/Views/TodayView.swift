@@ -114,11 +114,13 @@ private struct PracticeCard: View {
                         .font(.headline)
                         .fixedSize(horizontal: false, vertical: true)
                     if streak.current > 0 {
+                        Spacer(minLength: Theme.Space.xs)
                         HStack(spacing: Theme.Space.xxs) {
                             Image(systemName: "flame.fill").foregroundStyle(Theme.flame)
                             Text("\(streak.current)")
                         }
                         .font(.subheadline.weight(.bold))
+                        .fixedSize()
                         .accessibilityElement(children: .ignore)
                         .accessibilityLabel(Text("\(streak.current) days"))
                     }
