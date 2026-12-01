@@ -59,12 +59,19 @@ public enum Catalogue {
     ]
 
     /// Practices available given the onboarding answers.
-    public static func available(finishedNgondro: Bool, finishedShortRefuge: Bool) -> [Practice] {
-        builtIn.filter { p in
+    /// Tracking a practice past a gate opens it, since the path's gates only open
+    /// (design: Overview): a phone signed in to an existing account skips the
+    /// questions, and its practices come by sync (duongondro-android#25).
+    public static func available(finishedNgondro: Bool, finishedShortRefuge: Bool,
+                                 tracked: [String] = []) -> [Practice] {
+        let groups = Set(tracked.compactMap { id in builtIn.first { $0.id == id }?.group })
+        let pastNgondro = finishedNgondro || groups.contains(.afterNgondro)
+        let pastShortRefuge = pastNgondro || finishedShortRefuge || groups.contains(.ngondro)
+        return builtIn.filter { p in
             switch p.group {
             case .anyTime: return true
-            case .afterNgondro: return finishedNgondro
-            case .ngondro: return finishedNgondro || finishedShortRefuge
+            case .afterNgondro: return pastNgondro
+            case .ngondro: return pastShortRefuge
             case .beforeNgondro: return true
             }
         }

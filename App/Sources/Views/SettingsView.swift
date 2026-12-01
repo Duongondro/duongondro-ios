@@ -330,7 +330,8 @@ private struct AddPracticeView: View {
     var body: some View {
         let prefs = model.preferences
         let tracked = Set(model.snapshot.practices.map(\.id))
-        let options = Catalogue.available(finishedNgondro: prefs.finishedNgondro, finishedShortRefuge: prefs.finishedShortRefuge)
+        let options = Catalogue.available(finishedNgondro: prefs.finishedNgondro, finishedShortRefuge: prefs.finishedShortRefuge,
+                                         tracked: Array(tracked))
             .filter { !tracked.contains($0.id) }
         NavigationStack {
             List {

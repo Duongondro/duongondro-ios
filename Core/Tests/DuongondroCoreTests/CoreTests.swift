@@ -21,6 +21,18 @@ final class CoreTests: XCTestCase {
         XCTAssertTrue(done.contains("short-refuge"))
     }
 
+    /// duongondro-android#25: a phone signed in to an account (no onboarding answers) tracking Diamond Mind.
+    func testTrackingAPracticeOpensItsGate() {
+        let signedIn = Catalogue.available(finishedNgondro: false, finishedShortRefuge: false,
+                                           tracked: ["short-refuge", "dorje-sempa"]).map(\.id)
+        XCTAssertTrue(signedIn.contains("refuge"), "the rest of ngöndro is offered")
+        XCTAssertFalse(signedIn.contains("8th-karmapa"))
+        let after = Catalogue.available(finishedNgondro: false, finishedShortRefuge: false, tracked: ["8th-karmapa"]).map(\.id)
+        XCTAssertTrue(after.contains("guru-yoga"), "the 8th Karmapa means ngöndro is done")
+        let custom = Catalogue.available(finishedNgondro: false, finishedShortRefuge: false, tracked: ["my-own-practice"]).map(\.id)
+        XCTAssertFalse(custom.contains("refuge"), "a custom practice opens nothing")
+    }
+
     func testKarmapaMeditationsStartStreakOnly() {
         let byID = Dictionary(uniqueKeysWithValues: Catalogue.builtIn.map { ($0.id, $0) })
         XCTAssertFalse(byID["short-refuge"]!.streakOnlyAllowed, "short refuge is always counted")
