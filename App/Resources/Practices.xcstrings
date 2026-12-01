@@ -455,6 +455,12 @@
             "state" : "translated",
             "value" : "Meditácia na 8. Karmapu"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Méditation sur le 8ème Karmapa"
+          }
         }
       }
     },
