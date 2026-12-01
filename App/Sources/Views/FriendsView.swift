@@ -43,10 +43,16 @@ struct FriendsView: View {
                         CardSection(header: "Leaderboard · tracked in the app") {
                             ForEach(leaders, id: \.key) { row in
                                 HStack(spacing: Theme.Space.m) {
-                                    Text(verbatim: "\(row.name) · \(Self.practiceName(row.practice))")
-                                        .font(.subheadline.weight(.semibold))
-                                        .foregroundStyle(Theme.ink)
-                                        .fixedSize(horizontal: false, vertical: true)
+                                    VStack(alignment: .leading, spacing: Theme.Space.xxs) {
+                                        Text(verbatim: row.name)
+                                            .font(.subheadline.weight(.semibold))
+                                            .foregroundStyle(Theme.ink)
+                                            .fixedSize(horizontal: false, vertical: true)
+                                        Text(verbatim: Self.practiceName(row.practice))
+                                            .font(.footnote)
+                                            .foregroundStyle(Theme.muted)
+                                            .fixedSize(horizontal: false, vertical: true)
+                                    }
                                     Spacer(minLength: Theme.Space.s)
                                     Label {
                                         Text(verbatim: "\(row.current)").font(.subheadline.weight(.bold)).foregroundStyle(Theme.ink)
@@ -56,7 +62,7 @@ struct FriendsView: View {
                                     .labelStyle(.titleAndIcon)
                                     .fixedSize()
                                 }
-                                .padding(.vertical, Theme.Space.xs)
+                                .padding(.vertical, Theme.Space.m)
                                 .frame(minHeight: Theme.Size.minTap)
                             }
                         }
