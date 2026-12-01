@@ -15,6 +15,7 @@ final class VectorTests: XCTestCase {
             let keyVersion: UInt32
         }
         struct Session: Decodable { let json, aad, padded, sealed, tombstoneJson, tombstoneSealed: String }
+        struct PracticeRecord: Decodable { let practice, recordKey, id, idText, json, aad, sealed: String }
         struct Wrap: Decodable {
             let name: String
             let kind: UInt8
@@ -26,6 +27,7 @@ final class VectorTests: XCTestCase {
         let inputs: Inputs
         let derived: [String: String]
         let session: Session
+        let practiceRecord: PracticeRecord
         let wraps: [Wrap]
         let statements: [Statement]
         let invite: Invite
@@ -81,6 +83,20 @@ final class VectorTests: XCTestCase {
         // The AAD binds the blob to its session, user and key version.
         XCTAssertThrowsError(try E2EE.openSession(sealKey: sealKey, session: user, user: user, keyVersion: 1, sealed: sealed))
         XCTAssertThrowsError(try E2EE.openSession(sealKey: sealKey, session: session, user: user, keyVersion: 2, sealed: sealed))
+    }
+
+    /// docs/crypto.md, Practice record: the id from the identity seed, then the json encrypted as a session.
+    func testPracticeRecord() throws {
+        let r = v.practiceRecord
+        let seed = hex(v.inputs.identitySeed)
+        XCTAssertEqual(E2EE.practiceRecordKey(identitySeed: seed, user: user).data, hex(r.recordKey))
+        let id = E2EE.practiceRecordID(identitySeed: seed, user: user, practice: r.practice)
+        XCTAssertEqual(id, uuid(r.id))
+        XCTAssertEqual(id.uuidString.lowercased(), r.idText)
+        XCTAssertEqual(E2EE.sessionAAD(session: id, user: user, keyVersion: 1), hex(r.aad))
+        let sealKey = E2EE.sealKey(practiceKey: hex(v.inputs.practiceKey), user: user)
+        let opened = try E2EE.openSession(sealKey: sealKey, session: id, user: user, keyVersion: 1, sealed: hex(r.sealed))
+        XCTAssertEqual(String(decoding: opened, as: UTF8.self), r.json)
     }
 
     func testTombstoneOpens() throws {

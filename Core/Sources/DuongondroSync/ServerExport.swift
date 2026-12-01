@@ -42,6 +42,11 @@ extension Account {
             guard let outer = log.clientUpdatedAt.flatMap(RFC3339.date),
                   Statements.millis(outer) == sealed.updatedAt else { refused += 1; continue }
             if sealed.deletedAt != nil { continue }
+            // A practice record (docs/crypto.md) is no session; it names a custom practice.
+            if sealed.kind == PracticeRecord.kindValue {
+                if let name = sealed.practiceName, let practice = sealed.practice { names[practice] = name }
+                continue
+            }
             guard let record = sealed.record(id: log.id) else { refused += 1; continue }
             sessions.append(record.session)
             if let name = sealed.practiceName { names[record.session.practiceID] = name }

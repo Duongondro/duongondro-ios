@@ -18,6 +18,12 @@
             "value" : "Zuflucht und Erleuchtungsgeist"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Refuge et esprit d’Éveil"
+          }
+        },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
@@ -160,6 +166,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "16. Karmapa-Meditation"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Méditation sur le 16ème Karmapa"
           }
         },
         "hu" : {
