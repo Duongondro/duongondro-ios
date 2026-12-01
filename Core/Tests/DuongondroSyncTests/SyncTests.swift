@@ -272,7 +272,7 @@ final class LiveSyncTests: XCTestCase {
                         preferSoftwareKey: true)
         let code = try await a.setUpFirstDevice()
         var resultA = try await SyncEngine(account: a).sync()
-        XCTAssertEqual(resultA.pushed, 1)
+        XCTAssertEqual(resultA.pushed, 2) // 1 session + 1 practice record
 
         // Setting up twice is refused: the account has keys.
         do {
@@ -291,7 +291,7 @@ final class LiveSyncTests: XCTestCase {
         } catch Account.Failure.badRecoveryCode {}
         try await b.restore(recoveryCode: code)
         var resultB = try await SyncEngine(account: b).sync()
-        XCTAssertEqual(resultB.pulled, 1)
+        XCTAssertEqual(resultB.pulled, 2) // 1 session + 1 practice record
         XCTAssertEqual(try dbB.snapshot().sessions.map(\.amount), [108])
         XCTAssertEqual(try dbB.snapshot().practices.map(\.id), ["dorje-sempa"])
 
