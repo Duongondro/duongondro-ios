@@ -186,7 +186,7 @@ final class OnboardingFlow: ObservableObject {
     }
 
     var available: [Practice] {
-        Catalogue.available(finishedNgondro: finishedNgondro, finishedShortRefuge: finishedShortRefuge)
+        Catalogue.available(finishedNgondro: finishedNgondro)
     }
 
     func isChosen(_ id: String) -> Bool { chosen.contains { $0.id == id } }
