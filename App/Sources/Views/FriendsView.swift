@@ -210,8 +210,7 @@ struct NewsRow: View {
     let item: FriendsView.NewsItem
 
     var body: some View {
-        HStack(spacing: Theme.Space.m) {
-            Initial(name: item.friend.displayName)
+        HStack(alignment: .center, spacing: Theme.Space.m) {
             VStack(alignment: .leading, spacing: Theme.Space.xxs) {
                 Text(title)
                     .font(.body.weight(.semibold))
@@ -222,7 +221,7 @@ struct NewsRow: View {
                     .foregroundStyle(Theme.muted)
                     .fixedSize(horizontal: false, vertical: true)
             }
-            Spacer(minLength: Theme.Space.s)
+            .frame(maxWidth: .infinity, alignment: .leading)
             if !item.doneToday {
                 let poked = account.isPoked(item.friend.userID)
                 Button(poked ? "Poked" : "Poke") {
@@ -232,13 +231,14 @@ struct NewsRow: View {
                         await push.ask()
                     }
                 }
-                    .font(.subheadline.weight(.bold))
-                    .foregroundStyle(poked ? Theme.muted : Theme.onAccent)
-                    .padding(.horizontal, Theme.Space.l)
-                    .frame(minHeight: Theme.Size.minTap)
-                    .accessibilityLabel(pokeLabel(poked))
-                    .background(poked ? Theme.softFill : Theme.accent, in: Capsule())
-                    .disabled(poked)
+                .font(.subheadline.weight(.bold))
+                .foregroundStyle(poked ? Theme.muted : Theme.onAccent)
+                .padding(.horizontal, Theme.Space.l)
+                .frame(minHeight: Theme.Size.minTap)
+                .fixedSize()
+                .accessibilityLabel(pokeLabel(poked))
+                .background(poked ? Theme.softFill : Theme.accent, in: Capsule())
+                .disabled(poked)
             }
         }
         .padding(.vertical, Theme.Space.m)
