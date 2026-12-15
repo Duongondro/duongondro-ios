@@ -8,8 +8,10 @@ struct FriendsView: View {
     @EnvironmentObject private var model: AppModel
     @EnvironmentObject private var account: AccountModel
     @EnvironmentObject private var push: PushModel
+    @AppStorage("friends.publicStreaksAskDismissed") private var publicStreaksAskDismissed = false
     @State private var inviting = false
     @State private var pasting = false
+    @State private var managingPublicStreaks = false
     @State private var pasted: InviteLink?
 
     var body: some View {
@@ -33,6 +35,17 @@ struct FriendsView: View {
                     // (design: Onboarding › the notification permission), not at sign-up.
                     if let friend = account.friends.first, push.authorization == .notDetermined, !push.askDismissed {
                         NotificationAsk(friend: friend)
+                    }
+                    let activePractices = model.snapshot.activePractices
+                    let sharedCount = activePractices.filter { model.snapshot.publicPractices.contains($0.id) }.count
+                    if !account.friends.isEmpty, !activePractices.isEmpty, sharedCount == 0, !publicStreaksAskDismissed {
+                        PublicStreaksAsk(
+                            onChoose: {
+                                publicStreaksAskDismissed = true
+                                managingPublicStreaks = true
+                            },
+                            onDismiss: { publicStreaksAskDismissed = true }
+                        )
                     }
                     if !news.isEmpty {
                         CardSection(header: "Today") {
@@ -102,6 +115,27 @@ struct FriendsView: View {
                             }
                         }
                     }
+                    if !activePractices.isEmpty {
+                        CardSection {
+                            Button { managingPublicStreaks = true } label: {
+                                HStack(spacing: Theme.Space.m) {
+                                    Text("Your public streaks")
+                                        .foregroundStyle(Theme.ink)
+                                    Spacer(minLength: Theme.Space.s)
+                                    Text(sharedCount == 0 ? LocalizedStringKey("None shared") : LocalizedStringKey("\(sharedCount) of \(activePractices.count)"))
+                                        .font(.subheadline)
+                                        .foregroundStyle(Theme.muted)
+                                    Image(systemName: "chevron.right")
+                                        .font(.footnote.weight(.bold))
+                                        .foregroundStyle(Theme.muted)
+                                        .accessibilityHidden(true)
+                                }
+                                .padding(.vertical, Theme.Space.s)
+                                .frame(minHeight: Theme.Size.minTap)
+                                .contentShape(Rectangle())
+                            }
+                        }
+                    }
                     InviteCard { inviting = true }
                     Button("Paste a friendship link") { pasting = true }
                         .font(.subheadline.weight(.bold))
@@ -122,6 +156,9 @@ struct FriendsView: View {
         // A tapped push from a friend.
         .navigationDestination(isPresented: Binding(get: { push.openFriend != nil }, set: { if !$0 { push.openFriend = nil } })) {
             if let id = push.openFriend { FriendDetailView(friendID: id) }
+        }
+        .sheet(isPresented: $managingPublicStreaks) {
+            PublicStreaksSheet()
         }
         // The accept sheet opens only once this one has gone: UIKit refuses to
         // present while another sheet is still dismissing.
@@ -366,6 +403,66 @@ private struct PasteInviteView: View {
             .navigationTitle("Paste link")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } } }
+        }
+    }
+}
+
+/// One-time explainer when the user has friends but no public streaks enabled yet (design#36).
+private struct PublicStreaksAsk: View {
+    let onChoose: () -> Void
+    let onDismiss: () -> Void
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: Theme.Space.m) {
+            VStack(alignment: .leading, spacing: Theme.Space.xxs) {
+                Text("Your streaks are private")
+                    .font(.body.weight(.bold))
+                    .foregroundStyle(Theme.ink)
+                Text("Every streak starts private. Choose which ones friends can see — only days practised in the app, never counts or totals.")
+                    .font(.subheadline)
+                    .foregroundStyle(Theme.muted)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            Button("Choose streaks to share", action: onChoose)
+                .buttonStyle(FilledButtonStyle(height: Theme.Size.secondary))
+            Button("Not now", action: onDismiss)
+                .font(.subheadline.weight(.bold))
+                .foregroundStyle(Theme.accent)
+                .frame(maxWidth: .infinity, minHeight: Theme.Size.minTap)
+        }
+        .cardStyle()
+    }
+}
+
+/// Per-practice switches for which streaks friends can see, reachable directly from Friends (design#36).
+private struct PublicStreaksSheet: View {
+    @EnvironmentObject private var model: AppModel
+    @EnvironmentObject private var account: AccountModel
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        NavigationStack {
+            List {
+                Section {
+                    ForEach(model.snapshot.activePractices) { p in
+                        Toggle(isOn: Binding(
+                            get: { model.snapshot.publicPractices.contains(p.id) },
+                            set: { on in Task { await account.setPublic(p.id, on) } }
+                        )) {
+                            Text(verbatim: p.practice.shownName)
+                        }
+                    }
+                } footer: {
+                    Text("Only the number of days practised in the app, never counts or totals.")
+                }
+            }
+            .navigationTitle("Your public streaks")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Done") { dismiss() }
+                }
+            }
         }
     }
 }
