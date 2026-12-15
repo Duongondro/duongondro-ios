@@ -113,6 +113,7 @@ public enum DataExport {
         let lifetime: Int
         let round: Int?
         let countInRound: Int?
+        let sortOrder: Int?
     }
 
     struct SessionOut: Encodable {
@@ -140,7 +141,7 @@ public enum DataExport {
 
     /// Final sessions only: one still in its undo window has not happened yet, as
     /// far as anything off the phone knows.
-    static func practiceJSON(_ snapshot: Snapshot, appVersion: String, now: Date) throws -> Data {
+    public static func practiceJSON(_ snapshot: Snapshot, appVersion: String, now: Date) throws -> Data {
         let s = snapshot.withoutPending
         let p = s.preferences
         let file = PracticeFile(
@@ -155,7 +156,7 @@ public enum DataExport {
                                    group: t.practice.group.rawValue, custom: t.practice.isCustom, target: t.practice.target,
                                    streakOnly: t.streakOnly, malaSize: t.practice.malaSize, archived: t.archived,
                                    openingCount: t.openingCount, lifetime: t.lifetime(sessions: s.sessions),
-                                   round: rounds?.round, countInRound: rounds?.inRound)
+                                   round: rounds?.round, countInRound: rounds?.inRound, sortOrder: t.sortOrder)
             },
             sessions: s.sessions.map { x in
                 SessionOut(id: x.id.uuidString.lowercased(), practiceId: x.practiceID, amount: x.amount,

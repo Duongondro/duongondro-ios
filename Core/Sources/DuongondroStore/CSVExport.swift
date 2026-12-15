@@ -146,13 +146,17 @@ public enum CSVExport {
         return out
     }
 
-    /// The ZIP: one `<name>.csv` per table.
+    /// The ZIP: README.txt, one `<name>.csv` per table, and optionally practice.json for re-importing.
     public static func zip(_ content: ExportContent, header: (Column) -> String = { $0.english }, aFriend: String = "A friend",
+                           practiceJSON: Data? = nil,
                            practiceName: (Practice) -> (name: String, second: String?) = { ($0.name, $0.secondName) }) -> Data {
         var zip = ZipWriter()
         zip.add("README.txt", Data(readme(content).utf8), modified: content.exportedAt)
         for t in tables(content, aFriend: aFriend, practiceName: practiceName) {
             zip.add("\(t.name).csv", CSV.table(header: t.columns.map(header), rows: t.rows), modified: content.exportedAt)
+        }
+        if let practiceJSON {
+            zip.add("practice.json", practiceJSON, modified: content.exportedAt)
         }
         return zip.finish()
     }

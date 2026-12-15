@@ -1,4 +1,5 @@
 import Foundation
+import Compression
 
 /// A minimal ZIP writer: stored entries (no compression), enough for an export
 /// of a few JSON files and photos. No dependency, so the format stays checkable.
@@ -96,4 +97,122 @@ enum CRC32 {
 private extension Data {
     mutating func append(le16 v: UInt16) { Swift.withUnsafeBytes(of: v.littleEndian) { append(contentsOf: $0) } }
     mutating func append(le32 v: UInt32) { Swift.withUnsafeBytes(of: v.littleEndian) { append(contentsOf: $0) } }
+
+    func readLE16(at offset: Int) -> UInt16? {
+        guard offset >= 0, offset + 2 <= count else { return nil }
+        return UInt16(self[startIndex + offset]) | (UInt16(self[startIndex + offset + 1]) << 8)
+    }
+
+    func readLE32(at offset: Int) -> UInt32? {
+        guard offset >= 0, offset + 4 <= count else { return nil }
+        return UInt32(self[startIndex + offset])
+            | (UInt32(self[startIndex + offset + 1]) << 8)
+            | (UInt32(self[startIndex + offset + 2]) << 16)
+            | (UInt32(self[startIndex + offset + 3]) << 24)
+    }
+}
+
+/// Minimal ZIP reader supporting stored (method 0) and raw-deflated (method 8) entries
+/// via the Central Directory, so archives written by either iOS or Android's ZipOutputStream open cleanly.
+public enum ZipReader {
+    public enum Error: Swift.Error, LocalizedError {
+        case invalidArchive
+        case unsupportedCompression(UInt16)
+        case decompressionFailed
+
+        public var errorDescription: String? {
+            switch self {
+            case .invalidArchive: return "Not a valid ZIP archive."
+            case .unsupportedCompression(let m): return "Unsupported ZIP compression method (\(m))."
+            case .decompressionFailed: return "Could not decompress ZIP entry."
+            }
+        }
+    }
+
+    /// Reads the entry whose basename matches `fileName` (e.g. `"practice.json"`), or returns nil if absent.
+    public static func readEntry(named fileName: String, from data: Data) throws -> Data? {
+        guard data.count >= 22 else { throw Error.invalidArchive }
+        // Locate End of Central Directory (0x06054b50), searching backwards within the last 64 KiB + 22 bytes.
+        let searchStart = max(0, data.count - 65_557)
+        var eocdOffset: Int?
+        var pos = data.count - 22
+        while pos >= searchStart {
+            if data.readLE32(at: pos) == 0x0605_4B50 {
+                eocdOffset = pos
+                break
+            }
+            pos -= 1
+        }
+        guard let eocd = eocdOffset,
+              let totalEntries = data.readLE16(at: eocd + 10),
+              let cdSize = data.readLE32(at: eocd + 12),
+              let cdOffset = data.readLE32(at: eocd + 16) else {
+            throw Error.invalidArchive
+        }
+        let cdEnd = Int(cdOffset) + Int(cdSize)
+        guard Int(cdOffset) >= 0, cdEnd <= data.count else { throw Error.invalidArchive }
+
+        var cursor = Int(cdOffset)
+        for _ in 0..<Int(totalEntries) {
+            guard cursor + 46 <= cdEnd,
+                  data.readLE32(at: cursor) == 0x0201_4B50,
+                  let method = data.readLE16(at: cursor + 10),
+                  let compSize = data.readLE32(at: cursor + 20),
+                  let uncompSize = data.readLE32(at: cursor + 24),
+                  let nameLen = data.readLE16(at: cursor + 28),
+                  let extraLen = data.readLE16(at: cursor + 30),
+                  let commentLen = data.readLE16(at: cursor + 32),
+                  let localHeaderOffset = data.readLE32(at: cursor + 42) else {
+                throw Error.invalidArchive
+            }
+            let nameStart = cursor + 46
+            let nameEnd = nameStart + Int(nameLen)
+            guard nameEnd <= cdEnd else { throw Error.invalidArchive }
+            let entryName = String(decoding: data[data.startIndex + nameStart ..< data.startIndex + nameEnd], as: UTF8.self)
+            cursor = nameEnd + Int(extraLen) + Int(commentLen)
+
+            let baseName = entryName.split(separator: "/").last.map(String.init) ?? entryName
+            guard !entryName.hasSuffix("/"), baseName == fileName else { continue }
+
+            let lh = Int(localHeaderOffset)
+            guard lh + 30 <= data.count,
+                  data.readLE32(at: lh) == 0x0403_4B50,
+                  let lhNameLen = data.readLE16(at: lh + 26),
+                  let lhExtraLen = data.readLE16(at: lh + 28) else {
+                throw Error.invalidArchive
+            }
+            let payloadStart = lh + 30 + Int(lhNameLen) + Int(lhExtraLen)
+            let payloadEnd = payloadStart + Int(compSize)
+            guard payloadEnd <= data.count else { throw Error.invalidArchive }
+            let payload = data[data.startIndex + payloadStart ..< data.startIndex + payloadEnd]
+
+            switch method {
+            case 0:
+                return Data(payload)
+            case 8:
+                return try inflateRaw(Data(payload), expectedSize: Int(uncompSize))
+            default:
+                throw Error.unsupportedCompression(method)
+            }
+        }
+        return nil
+    }
+
+    private static func inflateRaw(_ compressed: Data, expectedSize: Int) throws -> Data {
+        if compressed.isEmpty && expectedSize == 0 { return Data() }
+        // Guard against absurdly large allocation from corrupt headers; grow buffer if needed.
+        var capacity = max(expectedSize, 4096)
+        if capacity > 64 * 1024 * 1024 { capacity = 64 * 1024 * 1024 }
+        return try compressed.withUnsafeBytes { srcRaw -> Data in
+            guard let srcPtr = srcRaw.bindMemory(to: UInt8.self).baseAddress else { throw Error.decompressionFailed }
+            var out = Data(count: capacity)
+            let written = out.withUnsafeMutableBytes { dstRaw -> Int in
+                guard let dstPtr = dstRaw.bindMemory(to: UInt8.self).baseAddress else { return 0 }
+                return compression_decode_buffer(dstPtr, capacity, srcPtr, compressed.count, nil, COMPRESSION_ZLIB)
+            }
+            guard written > 0 else { throw Error.decompressionFailed }
+            out.count = written
+            return out
+        }
+    }
 }

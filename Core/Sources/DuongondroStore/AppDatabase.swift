@@ -394,6 +394,84 @@ public final class AppDatabase: @unchecked Sendable {  // the generation counter
         }
     }
 
+    /// Merges a parsed backup into the local database in one transaction (design#40).
+    /// Existing sessions (including tombstones) are never duplicated or overwritten;
+    /// new practices, sessions and improved seeds/opening counts are marked dirty for sync.
+    public func importBackup(_ backup: BackupData, now: Date = Date()) throws -> ImportResult {
+        try writer.write { db in
+            let current = try Self.fetchSnapshot(db)
+            let hadNoPractices = current.practices.isEmpty
+            let existingPractices = Dictionary(uniqueKeysWithValues: current.practices.map { ($0.id, $0) })
+            var knownPractices = Set(existingPractices.keys)
+            var practicesAdded = 0
+            var sessionsAdded = 0
+
+            for p in backup.practices {
+                if let existing = existingPractices[p.id] {
+                    if p.openingCount > existing.openingCount {
+                        var updated = existing
+                        updated.openingCount = p.openingCount
+                        try Self.upsert(updated, db, edited: false)
+                    }
+                } else {
+                    try Self.upsert(p, db, edited: true)
+                    knownPractices.insert(p.id)
+                    practicesAdded += 1
+                }
+            }
+
+            let existingSessionIDs = Set(try String.fetchAll(db, sql: "SELECT id FROM sessions").compactMap(UUID.init(uuidString:)))
+            var seenSessions = existingSessionIDs
+            for s in backup.sessions {
+                guard knownPractices.contains(s.practiceID), seenSessions.insert(s.id).inserted else { continue }
+                try db.execute(sql: """
+                    INSERT INTO sessions (id, practice_id, amount, started_at, start_exact, time_zone, chosen_day, logged_at,
+                                          updated_at, correction, dirty)
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1)
+                    """, arguments: [s.id.uuidString.lowercased(), s.practiceID, s.amount, s.startedAt, s.startExact,
+                                     s.timeZoneID, s.chosenDay?.description, s.loggedAt, now, s.correction])
+                sessionsAdded += 1
+            }
+
+            let existingSeeds = Dictionary(uniqueKeysWithValues: current.seeds.map { ($0.practiceID, $0) })
+            for s in backup.seeds {
+                guard knownPractices.contains(s.practiceID) else { continue }
+                let beats: Bool
+                if let prev = existingSeeds[s.practiceID] {
+                    beats = s.lastDay > prev.lastDay
+                        || (s.lastDay == prev.lastDay && s.days > prev.days)
+                        || (s.lastDay == prev.lastDay && s.days == prev.days && (s.longest ?? 0) > (prev.longest ?? 0))
+                } else {
+                    beats = true
+                }
+                if beats {
+                    try db.execute(sql: """
+                        INSERT INTO streak_seeds (practice_id, days, longest, last_day, time_zone, dirty)
+                        VALUES (?, ?, ?, ?, ?, 1)
+                        ON CONFLICT (practice_id) DO UPDATE SET
+                            days = excluded.days, longest = excluded.longest, last_day = excluded.last_day,
+                            time_zone = excluded.time_zone, dirty = 1
+                        """, arguments: [s.practiceID, s.days, s.longest, s.lastDay.description, s.timeZoneID])
+                    try db.execute(sql: "UPDATE practices SET dirty = 1, changed_at = ? WHERE id = ?",
+                                   arguments: [try Self.nextPracticeStamp(s.practiceID, db), s.practiceID])
+                }
+            }
+
+            if hadNoPractices, var importedPrefs = backup.preferences {
+                importedPrefs.onboarded = true
+                let json = String(decoding: try JSONEncoder().encode(importedPrefs), as: UTF8.self)
+                try db.execute(sql: "INSERT OR REPLACE INTO preferences (id, json) VALUES (1, ?)", arguments: [json])
+            } else if backup.preferences?.finishedNgondro == true, !current.preferences.finishedNgondro {
+                var prefs = current.preferences
+                prefs.finishedNgondro = true
+                let json = String(decoding: try JSONEncoder().encode(prefs), as: UTF8.self)
+                try db.execute(sql: "INSERT OR REPLACE INTO preferences (id, json) VALUES (1, ?)", arguments: [json])
+            }
+
+            return ImportResult(practicesAdded: practicesAdded, sessionsAdded: sessionsAdded)
+        }
+    }
+
     /// Deletes every row: "Delete everything" and its local half. Then VACUUM
     /// rewrites the file and the WAL is truncated, so deleted rows do not linger
     /// in free pages.

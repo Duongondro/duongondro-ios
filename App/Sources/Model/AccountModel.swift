@@ -202,11 +202,17 @@ final class AccountModel: ObservableObject {
     /// A recovery code was made but its boxes are not all on the server yet.
     var recoveryPending: Bool { ((try? secrets.read("recovery-pending")) ?? nil) != nil }
 
+    /// True when a passkey on this account can unlock the counts (PRF box on the server).
+    var passkeyUnlocks: Bool { passkeys.contains(where: \.canUnlock) }
+
+    /// True when the passkey ceremony produced PRF output that will seal U once keys exist.
+    var hasPendingPRF: Bool { heldPRF != nil }
+
     /// Signing out here forgets the keys, so it is allowed only when they can come
     /// back: keys set up, and either a passkey that unlocks the counts (decision 33)
     /// or the recovery code stored on the server and confirmed.
     var canSignOut: Bool {
-        status == .ready && (passkeys.contains(where: \.canUnlock) || (!recoveryUnconfirmed && !recoveryPending))
+        status == .ready && (passkeyUnlocks || (!recoveryUnconfirmed && !recoveryPending))
     }
 
     private var anonymous: APIClient { APIClient(baseURL: Self.serverURL) }
@@ -731,6 +737,9 @@ final class AccountModel: ObservableObject {
         if let list = try? await account.api.passkeys() {
             passkeys = list
             passkeysLoaded = true
+            if status == .ready, passkeyUnlocks, stepsPending {
+                stepsPending = false
+            }
         }
     }
 
@@ -897,6 +906,9 @@ final class AccountModel: ObservableObject {
             self.onShow.show(code, for: user)
             self.recoveryUnconfirmed = true
             self.status = .ready
+            if self.heldPRF != nil {
+                await self.keepPasskeyUnlock(account)
+            }
             self.afterKeysInBackground(account)
             return code
         }

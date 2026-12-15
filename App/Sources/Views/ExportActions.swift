@@ -152,7 +152,9 @@ struct ExportBuilder {
                 data = ExportPDF(content: content, build: "\(identity.version) · \(identity.shortRevision)").data()
                 name = DataExport.fileName(now: now, ext: "pdf")
             } else {
-                data = CSVExport.zip(content, header: header, aFriend: string("A friend")) { ($0.shownName, $0.shownSecondName) }
+                let manifest = try DataExport.practiceJSON(DataExport.merged(snapshot, server, known: known),
+                                                           appVersion: identity.version, now: now)
+                data = CSVExport.zip(content, header: header, aFriend: string("A friend"), practiceJSON: manifest) { ($0.shownName, $0.shownSecondName) }
                 name = DataExport.fileName(now: now, suffix: "-csv")
             }
         }

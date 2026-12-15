@@ -727,65 +727,87 @@ struct PasskeyStep: View {
     }
 }
 
-/// Keys are made here, silently, and the recovery code shown once (resumed
-/// with the same code after an interruption).
+/// Keys are made here, silently. When the passkey supports PRF and sealed the
+/// user key (design#33), the recovery-code step is skipped automatically
+/// (available later as an optional extra in Settings).
 struct RecoveryStep: View {
     @EnvironmentObject private var flow: OnboardingFlow
     @EnvironmentObject private var account: AccountModel
     @StateObject private var setUp = StepCall()
+    @State private var skippingForPRF = true
 
     var body: some View {
-        AccountPage(title: "Write down your recovery code",
-                    detail: Text("If you lose this phone, this code is the only way back to your counts. Nobody else has it, not even us.")) {
-            if let code = account.shownCode {
-                CodeGrid(groups: code.split(separator: "-").map(String.init))
+        Group {
+            if skippingForPRF && !setUp.failed {
+                ProgressView()
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
-                ProgressView().frame(maxWidth: .infinity, minHeight: Theme.Size.passkeyBadge)
-            }
-            // A resumed run whose keys exist makes a new code: the old one is gone.
-            if flow.newCodeOnResume, account.shownCode != nil {
-                Text("This is a new recovery code. Any code you wrote down earlier no longer works.")
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(Theme.ink)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-            Text("Next we'll ask for two of these groups, to make sure. O and 0, I and 1 count as the same.")
-                .font(.subheadline)
-                .foregroundStyle(Theme.muted)
-                .fixedSize(horizontal: false, vertical: true)
-        } actions: {
-            ErrorLine(text: setUp.failed ? accountError : nil)
-            if setUp.failed {
-                StepButton(title: "Try again", busy: setUp.busy) { makeKeys() }
-            } else {
-                StepButton(title: LocalizedStringKey(Gendered.mine("I wrote it down")),
-                           enabled: account.shownCode != nil) {
-                    flow.go(.recoveryCheck)
-                }
-            }
-            // Into the app with the account ready and the code unconfirmed:
-            // Settings shows the same code again, and signing out waits for it.
-            if account.shownCode != nil {
-                TextAction(title: "Not now") { flow.finishOnline() }
-            } else if flow.newCodeOnResume, setUp.failed {
-                // Keys exist, so the app works without a code: in now, and
-                // Settings asks for a new one.
-                TextAction(title: "Not now") {
-                    account.leaveWithoutCode()
-                    flow.finishOnline()
+                AccountPage(title: "Write down your recovery code",
+                            detail: Text("If you lose this phone, this code is the only way back to your counts. Nobody else has it, not even us.")) {
+                    if let code = account.shownCode {
+                        CodeGrid(groups: code.split(separator: "-").map(String.init))
+                    } else {
+                        ProgressView().frame(maxWidth: .infinity, minHeight: Theme.Size.passkeyBadge)
+                    }
+                    // A resumed run whose keys exist makes a new code: the old one is gone.
+                    if flow.newCodeOnResume, account.shownCode != nil {
+                        Text("This is a new recovery code. Any code you wrote down earlier no longer works.")
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(Theme.ink)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    Text("Next we'll ask for two of these groups, to make sure. O and 0, I and 1 count as the same.")
+                        .font(.subheadline)
+                        .foregroundStyle(Theme.muted)
+                        .fixedSize(horizontal: false, vertical: true)
+                } actions: {
+                    ErrorLine(text: setUp.failed ? accountError : nil)
+                    if setUp.failed {
+                        StepButton(title: "Try again", busy: setUp.busy) { makeKeys() }
+                    } else {
+                        StepButton(title: LocalizedStringKey(Gendered.mine("I wrote it down")),
+                                   enabled: account.shownCode != nil) {
+                            flow.go(.recoveryCheck)
+                        }
+                    }
+                    // Into the app with the account ready and the code unconfirmed:
+                    // Settings shows the same code again, and signing out waits for it.
+                    if account.shownCode != nil {
+                        TextAction(title: "Not now") { flow.finishOnline() }
+                    } else if flow.newCodeOnResume, setUp.failed {
+                        // Keys exist, so the app works without a code: in now, and
+                        // Settings asks for a new one.
+                        TextAction(title: "Not now") {
+                            account.leaveWithoutCode()
+                            flow.finishOnline()
+                        }
+                    }
                 }
             }
         }
         .onAppear {
-            // Made at sign-up already, normally: this waits for the same work.
-            if account.shownCode == nil { makeKeys() }
+            skippingForPRF = account.hasPendingPRF || account.passkeyUnlocks
+            if account.passkeyUnlocks {
+                account.accountStepsDone()
+                flow.finishOnline()
+            } else if account.shownCode == nil || account.hasPendingPRF {
+                makeKeys()
+            }
         }
     }
 
     /// AccountModel runs the work one at a time and keeps the code, so showing
     /// this step again waits for the same set-up and shows the same code.
     private func makeKeys() {
-        setUp.run { _ = try await account.setUpKeys() }
+        setUp.run {
+            _ = try await account.setUpKeys()
+            if account.passkeyUnlocks {
+                account.accountStepsDone()
+                flow.finishOnline()
+            } else {
+                skippingForPRF = false
+            }
+        }
     }
 }
 
