@@ -1,10 +1,14 @@
 import SwiftUI
+import UniformTypeIdentifiers
 import DuongondroCore
 import DuongondroStore
 
 struct SettingsView: View {
     @EnvironmentObject private var model: AppModel
     @State private var adding = false
+    @State private var pickingCovers = false
+    @State private var coverBundleCount: Int?
+    @State private var coverBundleError: String?
 
     var body: some View {
         ScrollView {
@@ -21,6 +25,13 @@ struct SettingsView: View {
                     Button { adding = true } label: {
                         Text("Add a practice")
                             .font(.body.weight(.semibold))
+                            .foregroundStyle(Theme.accent)
+                            .padding(.vertical, Theme.Space.s)
+                            .frame(maxWidth: .infinity, minHeight: Theme.Size.minTap, alignment: .leading)
+                    }
+                    Button { pickingCovers = true } label: {
+                        Text("Import cover bundle (.zip)")
+                            .font(.body)
                             .foregroundStyle(Theme.accent)
                             .padding(.vertical, Theme.Space.s)
                             .frame(maxWidth: .infinity, minHeight: Theme.Size.minTap, alignment: .leading)
@@ -44,6 +55,43 @@ struct SettingsView: View {
         .toolbar(.hidden, for: .navigationBar)
         .numberPadDone()
         .sheet(isPresented: $adding) { AddPracticeView() }
+        .fileImporter(isPresented: $pickingCovers, allowedContentTypes: [.zip]) { result in
+            switch result {
+            case .failure(let error):
+                coverBundleError = error.localizedDescription
+            case .success(let url):
+                let trackedIDs = Set(model.snapshot.practices.map(\.id))
+                Task {
+                    do {
+                        let accessed = url.startAccessingSecurityScopedResource()
+                        defer { if accessed { url.stopAccessingSecurityScopedResource() } }
+                        let data = try Data(contentsOf: url)
+                        let res = try CoverBundle.importZip(data, trackedIDs: trackedIDs) { id, bytes in
+                            (try? Covers.save(bytes, for: id)) != nil
+                        }
+                        coverBundleCount = res.imported
+                    } catch {
+                        coverBundleError = error.localizedDescription
+                    }
+                }
+            }
+        }
+        .alert("Cover bundle", isPresented: Binding(get: { coverBundleCount != nil }, set: { if !$0 { coverBundleCount = nil } })) {
+            Button("OK", role: .cancel) { coverBundleCount = nil }
+        } message: {
+            if let count = coverBundleCount {
+                if count > 0 {
+                    Text("Imported \(count) cover photos.")
+                } else {
+                    Text("No matching cover images found in this ZIP. Name images by practice ID (e.g. refuge.jpg, dorje-sempa.png).")
+                }
+            }
+        }
+        .alert("Import failed", isPresented: Binding(get: { coverBundleError != nil }, set: { if !$0 { coverBundleError = nil } })) {
+            Button("OK", role: .cancel) { coverBundleError = nil }
+        } message: {
+            Text(verbatim: coverBundleError ?? "")
+        }
     }
 }
 

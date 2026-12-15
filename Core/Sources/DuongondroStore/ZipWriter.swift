@@ -131,6 +131,17 @@ public enum ZipReader {
 
     /// Reads the entry whose basename matches `fileName` (e.g. `"practice.json"`), or returns nil if absent.
     public static func readEntry(named fileName: String, from data: Data) throws -> Data? {
+        for entry in try readAllEntries(from: data) {
+            let baseName = entry.name.split(separator: "/").last.map(String.init) ?? entry.name
+            if !entry.name.hasSuffix("/"), baseName == fileName {
+                return entry.data
+            }
+        }
+        return nil
+    }
+
+    /// Reads all non-directory entries from a ZIP archive via its Central Directory.
+    public static func readAllEntries(from data: Data) throws -> [(name: String, data: Data)] {
         guard data.count >= 22 else { throw Error.invalidArchive }
         // Locate End of Central Directory (0x06054b50), searching backwards within the last 64 KiB + 22 bytes.
         let searchStart = max(0, data.count - 65_557)
@@ -152,6 +163,7 @@ public enum ZipReader {
         let cdEnd = Int(cdOffset) + Int(cdSize)
         guard Int(cdOffset) >= 0, cdEnd <= data.count else { throw Error.invalidArchive }
 
+        var results: [(name: String, data: Data)] = []
         var cursor = Int(cdOffset)
         for _ in 0..<Int(totalEntries) {
             guard cursor + 46 <= cdEnd,
@@ -171,8 +183,7 @@ public enum ZipReader {
             let entryName = String(decoding: data[data.startIndex + nameStart ..< data.startIndex + nameEnd], as: UTF8.self)
             cursor = nameEnd + Int(extraLen) + Int(commentLen)
 
-            let baseName = entryName.split(separator: "/").last.map(String.init) ?? entryName
-            guard !entryName.hasSuffix("/"), baseName == fileName else { continue }
+            if entryName.hasSuffix("/") { continue }
 
             let lh = Int(localHeaderOffset)
             guard lh + 30 <= data.count,
@@ -186,16 +197,18 @@ public enum ZipReader {
             guard payloadEnd <= data.count else { throw Error.invalidArchive }
             let payload = data[data.startIndex + payloadStart ..< data.startIndex + payloadEnd]
 
+            let entryData: Data
             switch method {
             case 0:
-                return Data(payload)
+                entryData = Data(payload)
             case 8:
-                return try inflateRaw(Data(payload), expectedSize: Int(uncompSize))
+                entryData = try inflateRaw(Data(payload), expectedSize: Int(uncompSize))
             default:
                 throw Error.unsupportedCompression(method)
             }
+            results.append((entryName, entryData))
         }
-        return nil
+        return results
     }
 
     private static func inflateRaw(_ compressed: Data, expectedSize: Int) throws -> Data {
