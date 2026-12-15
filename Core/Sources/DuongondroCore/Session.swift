@@ -56,9 +56,20 @@ public struct Session: Identifiable, Hashable, Codable, Sendable {
     }
 }
 
-/// The after-midnight sheet: a session logged after midnight whose estimated
-/// start falls before it counts for the earlier day, and the app says so with a
-/// one-tap switch to the other day. Nothing is backdated further than that.
+/// Which day a session just logged counts for (design: Social › Which day a
+/// session counts for, decision 18), and the after-midnight sheet that names it.
+///
+/// - The night belongs to the day before: a session logged before 02:00 local
+///   time counts for the previous day, and the first one of the night opens the
+///   sheet with a one-tap switch to the logging day. Later sessions of the same
+///   night (logged since midnight, before 02:00) follow that answer without asking.
+/// - The night outlasts 02:00 while the person keeps practising: a session logged
+///   after 02:00, less than 40 minutes after a session that counted for the day
+///   before its own logging day, counts for that same day, without a sheet; a gap
+///   of 40 minutes or more ends the night.
+/// - Any other session counts for the local date of its (estimated) start.
+///
+/// Nothing is backdated further than one day. Android's `AfterMidnight.settle` is the same.
 public struct AfterMidnight: Equatable, Sendable {
     /// The day the session counts for now.
     public let countedFor: CivilDate
@@ -67,16 +78,51 @@ public struct AfterMidnight: Equatable, Sendable {
     /// The estimated start, for "you started around 23:30".
     public let startedAround: Date
 
-    /// Nil when there is nothing to say: an exact start, or start and logging on one date.
-    public static func check(_ session: Session) -> AfterMidnight? {
-        guard !session.startExact else { return nil }
+    /// The day a session counts for, and the sheet to show for it, if any.
+    public struct Settled: Equatable, Sendable {
+        public let day: CivilDate
+        public let sheet: AfterMidnight?
+    }
+
+    /// The night ends at 02:00 local time.
+    public static let cutoffMinutes = 2 * 60
+    /// A session within 40 minutes of one the night kept stays in the night.
+    public static let chain: TimeInterval = 40 * 60
+
+    static func isNight(_ instant: Date, in timeZone: TimeZone) -> Bool {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = timeZone
+        let c = calendar.dateComponents([.hour, .minute], from: instant)
+        return (c.hour ?? 0) * 60 + (c.minute ?? 0) < cutoffMinutes
+    }
+
+    /// Settles the day of `session`, just finalised, given the sessions logged
+    /// before it (any practice). Exactly timed sessions from early builds and
+    /// corrections keep their own day.
+    public static func settle(_ session: Session, earlier: [Session]) -> Settled {
+        if session.startExact || session.correction { return Settled(day: session.day, sheet: nil) }
         let tz = session.timeZone
-        let started = CivilDate.of(session.startedAt, in: tz)
-        let logged = CivilDate.of(session.loggedAt, in: tz)
-        guard started < logged else { return nil }
-        let counted = session.chosenDay ?? started
-        return AfterMidnight(countedFor: counted, alternative: counted == started ? logged : started,
-                             startedAround: session.startedAt)
+        let loggedDay = CivilDate.of(session.loggedAt, in: tz)
+        let before = earlier.filter { !$0.correction && $0.id != session.id && $0.loggedAt < session.loggedAt }
+        if isNight(session.loggedAt, in: tz) {
+            // The first session of the night asks; the rest follow its answer.
+            let sameNight = before
+                .filter { CivilDate.of($0.loggedAt, in: tz) == loggedDay && isNight($0.loggedAt, in: tz) }
+                .max { $0.loggedAt < $1.loggedAt }
+            if let sameNight, sameNight.day == loggedDay || sameNight.day == loggedDay.adding(days: -1) {
+                return Settled(day: sameNight.day, sheet: nil)
+            }
+            let day = loggedDay.adding(days: -1)
+            return Settled(day: day, sheet: AfterMidnight(countedFor: day, alternative: loggedDay, startedAround: session.startedAt))
+        }
+        if let previous = before.max(by: { $0.loggedAt < $1.loggedAt }),
+           session.loggedAt.timeIntervalSince(previous.loggedAt) < chain {
+            let previousLogged = CivilDate.of(previous.loggedAt, in: previous.timeZone)
+            if previous.day == previousLogged.adding(days: -1), previous.day == loggedDay.adding(days: -1) {
+                return Settled(day: previous.day, sheet: nil)
+            }
+        }
+        return Settled(day: CivilDate.of(session.startedAt, in: tz), sheet: nil)
     }
 }
 

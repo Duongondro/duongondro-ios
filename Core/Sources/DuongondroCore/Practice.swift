@@ -1,8 +1,7 @@
 import Foundation
 
-/// Where a practice sits on the path. The path only gates ngöndro (after short
-/// refuge) and the 8th Karmapa (after ngöndro); short refuge itself stays open to
-/// everyone, since returning to it is nobody's business but the practitioner's.
+/// Where a practice sits on the path. Only the 8th Karmapa is gated, by finishing
+/// ngöndro; the path never judges combinations within ngöndro.
 public enum PracticeGroup: String, Codable, Sendable {
     case beforeNgondro
     case ngondro
@@ -58,16 +57,14 @@ public enum Catalogue {
         Practice(id: "amitabha", name: "Amitabha", secondName: "Meditation on the Buddha of Limitless Light", group: .anyTime, target: 500_000, streakOnlyAllowed: true),
     ]
 
-    /// Practices available given the onboarding answers.
-    public static func available(finishedNgondro: Bool, finishedShortRefuge: Bool) -> [Practice] {
-        builtIn.filter { p in
-            switch p.group {
-            case .anyTime: return true
-            case .afterNgondro: return finishedNgondro
-            case .ngondro: return finishedNgondro || finishedShortRefuge
-            case .beforeNgondro: return true
-            }
-        }
+    /// Practices that can be added. Only the 8th Karmapa waits, for ngöndro to be
+    /// finished (the owner, 1 December 2026); everything else, the four ngöndro
+    /// parts included, is open to everyone. Tracking the 8th Karmapa already counts
+    /// as finished, since a phone signed in to an existing account skips the
+    /// onboarding question and gets its practices by sync (duongondro-android#25).
+    public static func available(finishedNgondro: Bool, tracked: [String] = []) -> [Practice] {
+        let pastNgondro = finishedNgondro || builtIn.contains { $0.group == .afterNgondro && tracked.contains($0.id) }
+        return builtIn.filter { $0.group != .afterNgondro || pastNgondro }
     }
 }
 
