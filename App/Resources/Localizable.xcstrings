@@ -2851,7 +2851,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nowy klucz dostępu może to umieć. Do tego czasu zachowaj kod odzyskiwania."
+            "value" : "Zachowaj kod odzyskiwania. Możesz też spróbować dodać nowy klucz dostępu."
           }
         },
         "cs" : {
@@ -2863,7 +2863,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nový prístupový kľúč to možno zvládne. Dovtedy si uschovaj obnovovací kód."
+            "value" : "Uschovaj si obnovovací kód. Môžeš tiež skúsiť pridať nový prístupový kľúč."
           }
         },
         "hu" : {
@@ -2881,7 +2881,13 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Une nouvelle clé d'accès le pourra peut-être. D'ici là, garde ton code de récupération."
+            "value" : "Garde ton code de récupération. Tu peux aussi essayer d’ajouter une autre clé d’accès."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep your recovery code. You can also try adding a new passkey."
           }
         }
       }
@@ -2974,7 +2980,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nous t'avons choisi un nom au hasard. Garde-le ou change-le."
+            "value" : "Tu peux modifier le nom proposé."
           }
         },
         "hu" : {
@@ -2986,7 +2992,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wybraliśmy dla Ciebie losowe imię. Zostaw je albo zmień."
+            "value" : "Możesz zmienić wylosowane imię."
           }
         },
         "ru" : {
@@ -2998,7 +3004,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vybrali sme pre teba náhodné meno. Nechaj si ho alebo ho zmeň."
+            "value" : "Navrhnuté meno môžeš zmeniť."
           }
         },
         "uk" : {
@@ -3010,7 +3016,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "We picked a random name for you. Keep it or change it."
+            "value" : "You can change this suggested name."
           }
         }
       }
@@ -3381,7 +3387,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vous verrez chacun les séries publiques de l'autre, jamais les compteurs."
+            "value" : "Chacun de vous verra les séries publiques de l’autre."
           }
         },
         "hu" : {
@@ -3393,7 +3399,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Po przyjęciu będziecie widzieć swoje publiczne serie, nigdy liczb powtórzeń."
+            "value" : "Będziecie widzieć swoje publiczne serie."
           }
         },
         "ru" : {
@@ -3405,7 +3411,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Budete si navzájom vidieť verejné série, nikdy nie počty."
+            "value" : "Navzájom uvidíte svoje verejné série."
           }
         },
         "uk" : {
@@ -3423,7 +3429,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "You and your friend will see each other's public streaks, never counts."
+            "value" : "You'll see each other's public streaks."
           }
         }
       }
@@ -4513,7 +4519,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Un compte ajoute les amis, les séries publiques et la synchronisation entre téléphones. Dans les deux cas, les décomptes sont chiffrés de bout en bout : le serveur ne les voit jamais."
+            "value" : "Tu peux utiliser Duongöndro avec ou sans compte. Dans les deux cas, le nombre de répétitions est chiffré de bout en bout."
           }
         },
         "hu" : {
@@ -4525,7 +4531,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Konto dodaje znajomych, publiczne serie i synchronizację między telefonami. Liczniki są szyfrowane end-to-end w obu przypadkach: serwer nigdy ich nie widzi."
+            "value" : "Z Duongöndro możesz korzystać także bez konta. W obu przypadkach liczby powtórzeń są szyfrowane metodą end-to-end."
           }
         },
         "ru" : {
@@ -4537,13 +4543,19 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Účet pridá priateľov, verejné série a synchronizáciu medzi telefónmi. Počty sú end-to-end šifrované tak či onak: server ich nikdy nevidí."
+            "value" : "Duongöndro môžeš používať aj bez účtu. V oboch prípadoch sú počty opakovaní chránené koncovým šifrovaním."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Обліковий запис додає друзів, публічні серії та синхронізацію між телефонами. Лічильники в обох випадках зашифровані наскрізним шифруванням: сервер їх не бачить."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You can use Duongöndro with or without an account. Either way, your practice counts are end-to-end encrypted."
           }
         }
       }
@@ -5047,7 +5059,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "L'archivage masque la pratique dans Aujourd'hui et conserve ses décomptes et son historique."
+            "value" : "Les pratiques archivées disparaissent de l’onglet Aujourd’hui. Le nombre de répétitions et l’historique sont conservés."
           }
         },
         "hu" : {
@@ -5059,7 +5071,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Archiwizacja ukrywa praktykę w widoku Dziś, a jej liczby i historia zostają zachowane."
+            "value" : "Po archiwizacji praktyka znika z widoku Dziś. Liczba powtórzeń i historia pozostają bez zmian."
           }
         },
         "ru" : {
@@ -5071,7 +5083,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Archivovaním sa cvičenie skryje z obrazovky Dnes, ale zostanú jeho počty a história."
+            "value" : "Po archivácii sa cvičenie skryje z obrazovky Dnes. Počet opakovaní aj história sa zachovajú."
           }
         },
         "uk" : {
@@ -5084,6 +5096,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Al archivar, la práctica deja de verse en Hoy, pero se conservan sus conteos y su historial."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Archived practices disappear from Today. Your counts and history are saved."
           }
         }
       }
@@ -6104,7 +6122,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Les décomptes enregistrés jusqu'ici sont conservés."
+            "value" : "Le nombre de répétitions déjà enregistré est conservé."
           }
         },
         "hu" : {
@@ -6116,7 +6134,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dotychczasowe liczby zostają zachowane."
+            "value" : "Zachowasz dotychczasową liczbę powtórzeń."
           }
         },
         "ru" : {
@@ -6128,7 +6146,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Doterajšie zaznamenané počty zostanú zachované."
+            "value" : "Doterajší počet opakovaní sa zachová."
           }
         },
         "uk" : {
@@ -6141,6 +6159,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Los conteos registrados hasta ahora se conservan."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your previous counts are saved."
           }
         }
       }
@@ -6336,7 +6360,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Jours pratiqués dans l'app, signés par cette personne. Les décomptes restent privés."
+            "value" : "Seuls les jours de pratique enregistrés dans l’application comptent pour les séries."
           }
         },
         "hu" : {
@@ -6348,7 +6372,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dni praktyki w aplikacji, podpisane przez te osoby. Liczby pozostają prywatne."
+            "value" : "Do serii wliczają się tylko dni praktyki zapisane w aplikacji."
           }
         },
         "ru" : {
@@ -6360,7 +6384,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dni cvičenia v aplikácii, podpísané samotným priateľom. Počty zostávajú súkromné."
+            "value" : "Do série sa rátajú len dni zaznamenané v aplikácii."
           }
         },
         "uk" : {
@@ -6373,6 +6397,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Días practicados en la app, firmados por cada persona. Los conteos siguen siendo privados."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Streaks include only days logged in the app."
           }
         }
       }
@@ -7386,7 +7416,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Toutes les personnes ayant contribué aux dépôts Duongöndro, par nombre de commits. Généré depuis l'historique git à la compilation."
+            "value" : "Classement par nombre décroissant de commits."
           }
         },
         "hu" : {
@@ -7398,7 +7428,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wszyscy, którzy wnieśli wkład w repozytoria Duongöndro, od największej liczby commitów. Wygenerowane z historii git podczas budowania."
+            "value" : "Kolejność według liczby commitów, od największej."
           }
         },
         "ru" : {
@@ -7410,7 +7440,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Všetci, ktorí prispeli do repozitárov Duongöndro, podľa počtu commitov. Vygenerované z histórie git pri zostavení."
+            "value" : "Poradie podľa počtu commitov od najvyššieho."
           }
         },
         "uk" : {
@@ -7428,7 +7458,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Everyone who contributed to the Duongöndro repositories, most commits first. Generated from git history at build time."
+            "value" : "Contributors are listed by number of commits, highest first."
           }
         }
       }
@@ -8778,7 +8808,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tes amis voient tes séries publiques, et rien d'autre. Un compte en ligne te permet de les ajouter."
+            "value" : "Il te faut un compte pour ajouter des amis et partager tes séries."
           }
         },
         "hu" : {
@@ -8790,7 +8820,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Znajomi widzą tylko Twoje publiczne serie i nic więcej. Z kontem online możesz ich dodać."
+            "value" : "Aby dodawać znajomych i udostępniać serie, potrzebujesz konta."
           }
         },
         "ru" : {
@@ -8802,13 +8832,19 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Priatelia vidia tvoje verejné série a nič iné. S online účtom si ich môžeš pridať."
+            "value" : "Na pridávanie priateľov a zdieľanie sérií potrebuješ účet."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Друзі бачать лише ваші публічні серії і більше нічого. З онлайн-обліковим записом ви зможете їх додати."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You need an account to add friends and share streaks."
           }
         }
       }
@@ -8836,7 +8872,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tes amis voient tes séries publiques, et rien d'autre. Termine la configuration de ton compte pour les ajouter."
+            "value" : "Termine la configuration de ton compte pour ajouter des amis."
           }
         },
         "hu" : {
@@ -8848,7 +8884,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Znajomi widzą tylko Twoje publiczne serie i nic więcej. Dokończ konfigurację konta, aby ich dodać."
+            "value" : "Dokończ konfigurację konta, aby dodać znajomych."
           }
         },
         "ru" : {
@@ -8860,13 +8896,19 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Priatelia vidia tvoje verejné série a nič iné. Dokonči nastavenie účtu, aby si ich mohol(a) pridať."
+            "value" : "Dokonči nastavenie účtu a potom môžeš pridať priateľov."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Друзі бачать лише ваші публічні серії і більше нічого. Завершіть налаштування облікового запису, щоб додати їх."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Finish setting up your account to add friends."
           }
         }
       }
@@ -8895,7 +8937,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tes amis voient tes séries, jamais tes décomptes"
+            "value" : "Choisis les séries à partager avec tes amis"
           }
         },
         "hu" : {
@@ -8907,7 +8949,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Znajomi widzą Twoje serie, nigdy liczniki"
+            "value" : "Wybierz, które serie udostępnisz znajomym"
           }
         },
         "ru" : {
@@ -8919,13 +8961,19 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Priatelia vidia tvoje série, nikdy tvoje počty"
+            "value" : "Vyber, ktoré série chceš zdieľať s priateľmi"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Друзі бачать ваші серії, але не лічильники"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose which streaks to share with friends"
           }
         }
       }
@@ -10071,7 +10119,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Si tu perds ce téléphone, ce code est le seul moyen de retrouver tes décomptes. Personne d'autre ne l'a, pas même nous."
+            "value" : "Si tu perds ton téléphone, tu auras besoin de ce code pour restaurer ta progression. Nous ne pourrons pas te redonner le code."
           }
         },
         "hu" : {
@@ -10083,7 +10131,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Jeśli stracisz ten telefon, ten kod to jedyna droga powrotu do Twoich liczb. Nikt inny go nie ma, nawet my."
+            "value" : "Jeśli stracisz telefon, ten kod będzie potrzebny do przywrócenia postępów. Nie możemy odtworzyć kodu."
           }
         },
         "ru" : {
@@ -10095,7 +10143,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ak stratíš tento telefón, tento kód je jediná cesta späť k tvojim počtom. Nikto iný ho nemá, ani my."
+            "value" : "Ak stratíš telefón, na obnovenie pokroku budeš potrebovať tento kód. Kód ti nevieme obnoviť."
           }
         },
         "uk" : {
@@ -10108,6 +10156,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Si pierdes este teléfono, este código es la única manera de recuperar tus conteos. Nadie más lo tiene, ni siquiera nosotros."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If you lose this phone, you'll need this code to restore your progress. We can't recover the code for you."
           }
         }
       }
@@ -10263,7 +10317,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sur ce téléphone seulement, ou en ligne ?"
+            "value" : "Où veux-tu enregistrer ta progression ?"
           }
         },
         "hu" : {
@@ -10275,7 +10329,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tylko na tym telefonie czy online?"
+            "value" : "Gdzie chcesz zapisywać postępy?"
           }
         },
         "ru" : {
@@ -10287,13 +10341,19 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Len v tomto telefóne, alebo online?"
+            "value" : "Kam chceš ukladať svoj pokrok?"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Лише на цьому телефоні чи онлайн?"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Where do you want to save your progress?"
           }
         }
       }
@@ -10792,7 +10852,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Niech klucz dostępu odblokowuje Twoje dane na nowym telefonie"
+            "value" : "Odblokuj swoje dane kluczem dostępu"
           }
         },
         "cs" : {
@@ -10804,7 +10864,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nech prístupový kľúč odomyká tvoje počty v novom telefóne"
+            "value" : "Obnovenie pokroku pomocou prístupového kľúča"
           }
         },
         "hu" : {
@@ -10822,7 +10882,13 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Laisse ta clé d'accès déverrouiller tes décomptes sur un nouveau téléphone"
+            "value" : "Restaurer ta progression avec une clé d’accès"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restore progress with a passkey"
           }
         }
       }
@@ -11288,6 +11354,12 @@
             "state" : "needs_review",
             "value" : "Crear un código nuevo"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Create a new code"
+          }
         }
       }
     },
@@ -11345,6 +11417,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Crear uno nuevo"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Create a new one"
           }
         }
       }
@@ -11404,6 +11482,12 @@
             "state" : "needs_review",
             "value" : "¿Crear un código de recuperación nuevo?"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Create a new recovery code?"
+          }
         }
       }
     },
@@ -11430,7 +11514,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Créer un compte en ligne"
+            "value" : "Créer un compte"
           }
         },
         "hu" : {
@@ -11442,7 +11526,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Załóż konto online"
+            "value" : "Załóż konto"
           }
         },
         "ru" : {
@@ -11454,13 +11538,19 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vytvoriť online účet"
+            "value" : "Vytvoriť účet"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Створити онлайн-обліковий запис"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Create an account"
           }
         }
       }
@@ -11902,7 +11992,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La prochaine fois, tu te connectes avec Face ID ou Touch ID. Le trousseau iCloud la conserve, donc un nouvel iPhone l'aura aussi."
+            "value" : "Enregistre ta clé d’accès dans le trousseau iCloud pour l’utiliser sur ton prochain iPhone. Connecte-toi avec Face ID ou Touch ID."
           }
         },
         "hu" : {
@@ -11914,7 +12004,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Następnym razem zalogujesz się przez Face ID lub Touch ID. Pęk kluczy iCloud go przechowuje, więc nowy iPhone też go ma."
+            "value" : "Zapisz klucz dostępu w pęku kluczy iCloud, aby korzystać z niego na kolejnym iPhonie. Do logowania użyj Face ID lub Touch ID."
           }
         },
         "ru" : {
@@ -11926,13 +12016,19 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nabudúce sa prihlásiš cez Face ID alebo Touch ID. Kľúčenka na iCloude ho uchová, takže ho má aj nový iPhone."
+            "value" : "Prístupový kľúč si ulož do iCloud Kľúčenky a môžeš ho použiť aj na novom iPhone. Prihlás sa cez Face ID alebo Touch ID."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Наступного разу ви увійдете з Face ID або Touch ID. Зв’язка ключів iCloud зберігає ключ, тож він буде й на новому iPhone."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save your passkey in iCloud Keychain to use it on your next iPhone. Sign in with Face ID or Touch ID."
           }
         }
       }
@@ -12089,7 +12185,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Aucun compte n'utilise cette adresse e-mail. Vérifie l'adresse, ou reviens en arrière et crée un compte."
+            "value" : "Aucun compte trouvé. Vérifie ton adresse e-mail ou reviens en arrière pour créer un compte."
           }
         },
         "hu" : {
@@ -12101,7 +12197,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Żadne konto nie używa tego adresu. Sprawdź adres albo wróć i załóż konto."
+            "value" : "Nie znaleziono konta. Sprawdź adres e-mail lub wróć i załóż konto."
           }
         },
         "ru" : {
@@ -12113,13 +12209,19 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tento e-mail nepoužíva žiadny účet. Skontroluj adresu, alebo sa vráť a vytvor si účet."
+            "value" : "Účet sa nenašiel. Skontroluj e-mailovú adresu alebo sa vráť a vytvor si účet."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Немає облікового запису з цією адресою. Перевірте адресу або поверніться й створіть обліковий запис."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No account found. Check the email address or go back to create an account."
           }
         }
       }
@@ -12141,7 +12243,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pas encore d'amis. Un code d'amitié vous rend ami(e)s tous les deux ; l'autre voit tes séries publiques, jamais tes décomptes."
+            "value" : "Partage ton code ou colle le lien envoyé par un ami."
           }
         },
         "hu" : {
@@ -12153,7 +12255,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Na razie bez znajomych. Kod przyjaźni sprawia, że zostajecie znajomymi; widzą Twoje publiczne serie, nigdy liczby."
+            "value" : "Udostępnij swój kod lub wklej link od znajomego."
           }
         },
         "ru" : {
@@ -12165,7 +12267,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Zatiaľ žiadni priatelia. Kódom priateľstva sa stanete priateľmi; uvidia tvoje verejné série, nikdy nie tvoje počty."
+            "value" : "Zdieľaj svoj kód alebo vlož odkaz od priateľa."
           }
         },
         "uk" : {
@@ -12178,6 +12280,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Aún no tienes amigos. Un código de amistad os hace amigos a los dos; ven tus rachas públicas, nunca tus conteos."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share your code or paste a link from a friend."
           }
         }
       }
@@ -13205,7 +13313,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Seulement sur ce téléphone. Un compte ajoute les amis, les séries publiques et la synchronisation entre téléphones ; tes décomptes restent chiffrés de bout en bout."
+            "value" : "Ta progression est enregistrée uniquement sur ce téléphone. Crée un compte pour la synchroniser entre tes téléphones et partager tes séries avec tes amis. Le nombre de répétitions reste chiffré de bout en bout."
           }
         },
         "hu" : {
@@ -13217,7 +13325,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tylko na tym telefonie. Konto daje znajomych, publiczne serie i synchronizację między telefonami; Twoje liczby pozostają zaszyfrowane end-to-end."
+            "value" : "Postępy zapisują się tylko na tym telefonie. Załóż konto, aby synchronizować postępy między telefonami i udostępniać serie znajomym. Liczby powtórzeń nadal są szyfrowane metodą end-to-end."
           }
         },
         "ru" : {
@@ -13229,13 +13337,19 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Len v tomto telefóne. Účet pridá priateľov, verejné série a synchronizáciu medzi telefónmi; tvoje počty zostanú šifrované end-to-end."
+            "value" : "Pokrok sa ukladá iba v tomto telefóne. S účtom môžeš synchronizovať pokrok medzi telefónmi a zdieľať série s priateľmi. Počty opakovaní zostanú chránené koncovým šifrovaním."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Лише на цьому телефоні. Обліковий запис додає друзів, публічні серії та синхронізацію між телефонами; ваші підрахунки лишаються наскрізно зашифрованими."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your progress is saved only on this phone. Create an account to sync across phones and share streaks with friends. Your counts stay end-to-end encrypted."
           }
         }
       }
@@ -13257,7 +13371,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Seulement le nombre de jours pratiqués dans l'app, jamais les décomptes ni les totaux."
+            "value" : "Tes amis voient le nombre de jours de pratique enregistrés dans l’application. Le nombre de répétitions reste privé."
           }
         },
         "hu" : {
@@ -13269,7 +13383,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tylko liczba dni praktyki w aplikacji, nigdy liczby ani sumy."
+            "value" : "Znajomi widzą liczbę dni praktyki zapisanych w aplikacji. Liczbę powtórzeń widzisz tylko Ty."
           }
         },
         "ru" : {
@@ -13281,7 +13395,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Iba počet dní cvičenia v aplikácii, nikdy počty ani súčty."
+            "value" : "Priatelia vidia počet dní cvičenia zaznamenaných v aplikácii. Počet opakovaní vidíš iba ty."
           }
         },
         "uk" : {
@@ -13294,6 +13408,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Solo el número de días practicados en la app, nunca conteos ni totales."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Friends see how many days you've practised in the app. Your repetition counts stay private."
           }
         }
       }
@@ -14201,7 +14321,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Choisis toutes celles que tu fais."
+            "value" : "Sélectionne toutes celles que tu pratiques."
           }
         },
         "hu" : {
@@ -14213,7 +14333,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Wybierz tyle, ile praktykujesz."
+            "value" : "Zaznacz wszystkie, które wykonujesz."
           }
         },
         "ru" : {
@@ -14225,7 +14345,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vyber toľko, koľko robíš."
+            "value" : "Vyber všetky, ktorým sa venuješ."
           }
         },
         "uk" : {
@@ -14238,6 +14358,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Elige todas las que practiques."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Select all that apply."
           }
         }
       }
@@ -16015,7 +16141,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Logowanie nim na nowym telefonie przywróci wtedy Twoje dane bez kodu odzyskiwania."
+            "value" : "Zaloguj się kluczem dostępu na nowym telefonie. Twoje dane zostaną przywrócone bez kodu odzyskiwania."
           }
         },
         "cs" : {
@@ -16027,7 +16153,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Prihlásenie s ním v novom telefóne potom vráti tvoje počty bez obnovovacieho kódu."
+            "value" : "Na novom telefóne sa prihlás prístupovým kľúčom. Pokrok sa obnoví aj bez kódu."
           }
         },
         "hu" : {
@@ -16045,7 +16171,13 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Te connecter avec elle sur un nouveau téléphone ramène alors tes décomptes sans le code de récupération."
+            "value" : "Sur ton nouveau téléphone, connecte-toi avec ta clé d’accès pour restaurer ta progression sans code de récupération."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sign in with your passkey on a new phone to restore your progress without a recovery code."
           }
         }
       }
@@ -18497,7 +18629,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Touche Source pour ouvrir ce commit précis sur GitHub."
+            "value" : "Consulte le code source de cette version sur GitHub."
           }
         },
         "hu" : {
@@ -18509,7 +18641,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dotknij „Kod źródłowy”, aby otworzyć dokładnie ten commit na GitHubie."
+            "value" : "Zobacz kod źródłowy tej wersji na GitHubie."
           }
         },
         "ru" : {
@@ -18521,7 +18653,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ťuknutím na Zdroj otvoríš presne tento commit na GitHube."
+            "value" : "Pozri si zdrojový kód tejto verzie na GitHube."
           }
         },
         "uk" : {
@@ -18534,6 +18666,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Toca Fuente para abrir este commit exacto en GitHub."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "View the source code for this version on GitHub."
           }
         }
       }
@@ -18788,7 +18926,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ça ne correspond pas. Regarde à nouveau le code."
+            "value" : "Le code ne correspond pas. Réessaie."
           }
         },
         "hu" : {
@@ -18800,7 +18938,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "To się nie zgadza. Spójrz na kod jeszcze raz."
+            "value" : "Kod się nie zgadza. Spróbuj ponownie."
           }
         },
         "ru" : {
@@ -18812,7 +18950,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "To nesedí. Pozri sa na kód ešte raz."
+            "value" : "Kód sa nezhoduje. Skús to znova."
           }
         },
         "uk" : {
@@ -18825,6 +18963,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "No coincide. Mira el código otra vez."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The code doesn't match. Try again."
           }
         }
       }
@@ -19336,7 +19480,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La dernière synchronisation n'a pas abouti. Tes décomptes sont en sécurité sur ce téléphone et se synchroniseront dès que le serveur sera joignable."
+            "value" : "Synchronisation en pause. Ta progression est enregistrée sur ce téléphone. La synchronisation reprendra dès que la connexion sera rétablie."
           }
         },
         "hu" : {
@@ -19348,7 +19492,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ostatnia synchronizacja się nie zakończyła. Twoje liczby są bezpieczne na tym telefonie i zsynchronizują się, gdy serwer będzie dostępny."
+            "value" : "Synchronizacja wstrzymana. Postępy są zapisane na tym telefonie i zsynchronizują się po odzyskaniu połączenia."
           }
         },
         "ru" : {
@@ -19360,13 +19504,19 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Posledná synchronizácia sa nedokončila. Tvoje počty sú v tomto telefóne v bezpečí a zosynchronizujú sa, keď bude server dostupný."
+            "value" : "Synchronizácia je pozastavená. Pokrok je uložený v tomto telefóne a po obnovení pripojenia sa synchronizuje."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Остання синхронізація не завершилася. Ваші підрахунки в безпеці на цьому телефоні й синхронізуються, щойно сервер стане доступним."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sync paused. Your progress is saved on this phone and will sync when the connection is back."
           }
         }
       }
@@ -20160,7 +20310,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ce lien d'amitié ne fonctionne plus. Continue pour créer le compte sans lui."
+            "value" : "Ce lien ne fonctionne plus. Tu peux quand même créer un compte."
           }
         },
         "hu" : {
@@ -20172,7 +20322,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ten link z kodem przyjaźni już nie działa. Kontynuuj, aby założyć konto bez niego."
+            "value" : "Ten link już nie działa. Możesz założyć konto bez niego."
           }
         },
         "ru" : {
@@ -20184,13 +20334,19 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tento odkaz s kódom priateľstva už nefunguje. Pokračuj a účet sa založí bez neho."
+            "value" : "Tento odkaz už nefunguje. Účet si môžeš vytvoriť aj bez neho."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Це посилання з кодом дружби більше не працює. Продовжте, щоб створити обліковий запис без нього."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This link no longer works. You can still create an account without it."
           }
         }
       }
@@ -21884,7 +22040,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Odomkne tvoje počty v novom telefóne"
+            "value" : "Obnoví pokrok na novom telefóne"
           }
         },
         "hu" : {
@@ -21902,7 +22058,13 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Déverrouille tes décomptes sur un nouveau téléphone"
+            "value" : "Permet de restaurer ta progression sur un nouveau téléphone"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restores progress on a new phone"
           }
         }
       }
@@ -22220,7 +22382,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nous y envoyons un lien de connexion. Personne d'autre ne la voit."
+            "value" : "Tu recevras un lien de connexion par e-mail."
           }
         },
         "hu" : {
@@ -22232,7 +22394,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Wyślemy tam link do logowania. Nikt inny go nie zobaczy."
+            "value" : "Wyślemy Ci link do logowania."
           }
         },
         "ru" : {
@@ -22244,13 +22406,19 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pošleme tam odkaz na prihlásenie. Nikto iný ho neuvidí."
+            "value" : "E-mailom ti pošleme odkaz na prihlásenie."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Ми надішлемо туди посилання для входу. Більше його ніхто не побачить."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "We'll email you a sign-in link."
           }
         }
       }
@@ -23040,7 +23208,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tu pourras en créer un plus tard dans les Paramètres"
+            "value" : "Tu pourras créer un compte plus tard dans les Paramètres"
           }
         },
         "hu" : {
@@ -23064,13 +23232,19 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Môžeš si ho vytvoriť neskôr v Nastaveniach"
+            "value" : "Účet si môžeš vytvoriť aj neskôr v Nastaveniach"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Створити його можна пізніше в налаштуваннях"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You can create an account later in Settings"
           }
         }
       }
@@ -23342,7 +23516,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tes décomptes sont chiffrés sur ce téléphone avant d'en sortir. Configure les clés sur ton premier téléphone ; sur un nouveau, restaure-les avec ton code de récupération."
+            "value" : "Ton téléphone chiffre le nombre de répétitions avant la synchronisation. Configure tes clés sur ton premier téléphone. Sur un nouveau téléphone, utilise ton code de récupération pour les restaurer."
           }
         },
         "hu" : {
@@ -23354,7 +23528,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Twoje liczby są szyfrowane na tym telefonie, zanim go opuszczą. Skonfiguruj klucze na pierwszym telefonie, a na nowym przywróć je kodem odzyskiwania."
+            "value" : "Telefon szyfruje liczby powtórzeń przed synchronizacją. Skonfiguruj klucze na pierwszym telefonie. Na nowym przywrócisz je za pomocą kodu odzyskiwania."
           }
         },
         "ru" : {
@@ -23366,7 +23540,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tvoje počty sa šifrujú v tomto telefóne ešte pred odoslaním. Kľúče nastav na prvom telefóne; na novom ich obnov pomocou obnovovacieho kódu."
+            "value" : "Telefón pred synchronizáciou zašifruje počty opakovaní. Kľúče si nastav na prvom telefóne. Na novom ich obnovíš pomocou obnovovacieho kódu."
           }
         },
         "uk" : {
@@ -23379,6 +23553,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Tus conteos se cifran en este teléfono antes de salir de él. Configura las claves en tu primer teléfono; en uno nuevo, restáuralas con tu código de recuperación."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your phone encrypts your practice counts before syncing. Set up your keys on your first phone. On a new phone, use your recovery code to restore them."
           }
         }
       }
@@ -23406,7 +23586,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tes décomptes restent sur ce téléphone mais ne sont plus synchronisés. Pour les synchroniser à nouveau, connecte-toi et saisis ton code de récupération."
+            "value" : "Ta progression restera sur ce téléphone. Pour reprendre la synchronisation, connecte-toi et saisis ton code de récupération."
           }
         },
         "hu" : {
@@ -23418,7 +23598,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Twoje liczby zostaną na tym telefonie, ale przestaną się synchronizować. Aby znowu je synchronizować, zaloguj się i wpisz kod odzyskiwania."
+            "value" : "Twoje dane pozostaną na tym telefonie. Aby wznowić synchronizację, zaloguj się i wpisz kod odzyskiwania."
           }
         },
         "ru" : {
@@ -23430,13 +23610,19 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tvoje počty zostanú v tomto telefóne, ale prestanú sa synchronizovať. Ak ich chceš znova synchronizovať, prihlás sa a zadaj obnovovací kód."
+            "value" : "Pokrok zostane uložený v tomto telefóne. Na obnovenie synchronizácie sa prihlás a zadaj obnovovací kód."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Ваші підрахунки залишаться на цьому телефоні, але перестануть синхронізуватися. Щоб знову синхронізувати їх, увійдіть і введіть код відновлення."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your progress stays on this phone. To resume syncing, sign in and enter your recovery code."
           }
         }
       }
@@ -23464,7 +23650,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tes décomptes restent sur ce téléphone mais ne sont plus synchronisés. Pour les synchroniser à nouveau, connecte-toi avec ta clé d'accès."
+            "value" : "Ta progression restera sur ce téléphone. Pour reprendre la synchronisation, connecte-toi avec ta clé d’accès."
           }
         },
         "hu" : {
@@ -23476,7 +23662,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Twoje dane zostaną na tym telefonie, ale przestaną się synchronizować. Aby znowu je synchronizować, zaloguj się kluczem dostępu."
+            "value" : "Twoje dane pozostaną na tym telefonie. Aby wznowić synchronizację, zaloguj się kluczem dostępu."
           }
         },
         "ru" : {
@@ -23488,13 +23674,19 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tvoje počty zostanú v tomto telefóne, ale prestanú sa synchronizovať. Ak ich chceš znova synchronizovať, prihlás sa prístupovým kľúčom."
+            "value" : "Pokrok zostane uložený v tomto telefóne. Na obnovenie synchronizácie sa prihlás prístupovým kľúčom."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Ваші підрахунки залишаться на цьому телефоні, але перестануть синхронізуватися. Щоб знову синхронізувати їх, увійдіть за допомогою ключа доступу."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your progress stays on this phone. To resume syncing, sign in with your passkey."
           }
         }
       }
@@ -23812,7 +24004,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Twój klucz dostępu nie odblokuje Twoich danych na nowym telefonie"
+            "value" : "Ten klucz dostępu nie odblokuje Twoich danych na nowym telefonie"
           }
         },
         "cs" : {
@@ -23824,7 +24016,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tvoj prístupový kľúč neodomkne tvoje počty v novom telefóne"
+            "value" : "Týmto prístupovým kľúčom sa pokrok nedá obnoviť"
           }
         },
         "hu" : {
@@ -23842,7 +24034,13 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ta clé d'accès ne peut pas déverrouiller tes décomptes sur un nouveau téléphone"
+            "value" : "Cette clé d’accès ne permet pas de restaurer ta progression"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This passkey can't restore your progress"
           }
         }
       }
