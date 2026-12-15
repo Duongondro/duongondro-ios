@@ -66,6 +66,31 @@ public enum Catalogue {
         let pastNgondro = finishedNgondro || builtIn.contains { $0.group == .afterNgondro && tracked.contains($0.id) }
         return builtIn.filter { $0.group != .afterNgondro || pastNgondro }
     }
+
+    /// Order of practice IDs after adding `added` to `existing` (sorted by sortOrder).
+    /// Ngöndro practices default to their natural order (refuge → dorje-sempa → mandala → guru-yoga)
+    /// relative to any Ngöndro practices already tracked; other practices append at the end.
+    public static func orderedIDsAfterAdding(existing: [Practice], added: Practice) -> [String] {
+        let filtered = existing.filter { $0.id != added.id }
+        var ids = filtered.map(\.id)
+        guard added.group == .ngondro,
+              let addedRank = builtIn.firstIndex(where: { $0.id == added.id }) else {
+            ids.append(added.id)
+            return ids
+        }
+        if let beforeIdx = filtered.firstIndex(where: { p in
+            p.group == .ngondro && (builtIn.firstIndex(where: { $0.id == p.id }) ?? -1) > addedRank
+        }) {
+            ids.insert(added.id, at: beforeIdx)
+            return ids
+        }
+        if let lastNgondro = filtered.lastIndex(where: { $0.group == .ngondro }) {
+            ids.insert(added.id, at: lastNgondro + 1)
+            return ids
+        }
+        ids.append(added.id)
+        return ids
+    }
 }
 
 /// Rounds of a counted practice: personal, never published.

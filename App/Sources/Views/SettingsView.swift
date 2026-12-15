@@ -400,9 +400,13 @@ private struct AddPracticeView: View {
     }
 
     private func add(_ p: TrackedPractice) {
+        let order = Catalogue.orderedIDsAfterAdding(existing: model.snapshot.practices.map(\.practice), added: p.practice)
         var q = p
-        q.sortOrder = (model.snapshot.practices.map(\.sortOrder).max() ?? -1) + 1
-        model.save(q)
+        q.sortOrder = order.firstIndex(of: p.id) ?? model.snapshot.practices.count
+        model.perform { db in
+            try db.save(q)
+            try db.reorder(order)
+        }
         dismiss()
     }
 }

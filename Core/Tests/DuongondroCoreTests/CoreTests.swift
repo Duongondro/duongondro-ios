@@ -120,4 +120,21 @@ final class UsualTimeTests: XCTestCase {
         let m = UsualTime.minutes(of: s, now: now)!
         XCTAssertTrue(m >= 23 * 60 + 45 || m <= 15, "\(m) is not near midnight")
     }
+
+    func testNgondroPracticesInsertInNaturalOrder() {
+        func byID(_ id: String) -> Practice { Catalogue.builtIn.first { $0.id == id }! }
+        let existing = [byID("short-refuge"), byID("dorje-sempa"), byID("chenrezig")]
+        XCTAssertEqual(
+            Catalogue.orderedIDsAfterAdding(existing: existing, added: byID("refuge")),
+            ["short-refuge", "refuge", "dorje-sempa", "chenrezig"]
+        )
+        XCTAssertEqual(
+            Catalogue.orderedIDsAfterAdding(existing: existing, added: byID("mandala")),
+            ["short-refuge", "dorje-sempa", "mandala", "chenrezig"]
+        )
+        XCTAssertEqual(
+            Catalogue.orderedIDsAfterAdding(existing: existing, added: byID("amitabha")),
+            ["short-refuge", "dorje-sempa", "chenrezig", "amitabha"]
+        )
+    }
 }
