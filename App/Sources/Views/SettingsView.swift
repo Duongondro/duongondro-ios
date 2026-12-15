@@ -149,6 +149,14 @@ private struct PracticeListView: View {
                         ids.move(fromOffsets: from, toOffset: to)
                         model.perform { try $0.reorder(ids + model.snapshot.practices.filter(\.archived).map(\.id)) }
                     }
+                    .onDelete { offsets in
+                        let active = model.snapshot.activePractices
+                        for i in offsets {
+                            var p = active[i]
+                            p.archived = true
+                            model.save(p)
+                        }
+                    }
                     let archived = model.snapshot.practices.filter(\.archived)
                     if !archived.isEmpty {
                         NavigationLink("Archived (\(archived.count))") { ArchivedPracticesView() }
