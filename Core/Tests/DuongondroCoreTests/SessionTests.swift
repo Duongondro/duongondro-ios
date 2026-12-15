@@ -13,25 +13,60 @@ final class SessionTests: XCTestCase {
         XCTAssertEqual(s.day, CivilDate("2026-10-04"))
     }
 
-    func testAfterMidnightOffersTheOtherDay() {
-        var s = Session(practiceID: "dorje-sempa", amount: 108, startedAt: date("2026-10-04T21:30:00Z"),
-                        startExact: false, timeZoneID: ams, loggedAt: date("2026-10-04T22:30:00Z"))
-        let sheet = AfterMidnight.check(s)
-        XCTAssertEqual(sheet?.countedFor, CivilDate("2026-10-04"))
-        XCTAssertEqual(sheet?.alternative, CivilDate("2026-10-05"))
-
-        s.chosenDay = sheet?.alternative
-        XCTAssertEqual(s.day, CivilDate("2026-10-05"))
-        XCTAssertEqual(AfterMidnight.check(s)?.alternative, CivilDate("2026-10-04"), "the switch goes both ways")
+    /// A session logged at `logged` (Amsterdam local time) with the default one-hour estimate.
+    func logged(_ local: String, _ practice: String = "dorje-sempa", day: String? = nil) -> Session {
+        // "2026-10-05T01:30" as a local date and time in Amsterdam.
+        let n = local.split(whereSeparator: { "-T:".contains($0) }).map { Int($0)! }
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: ams)!
+        let at = calendar.date(from: DateComponents(year: n[0], month: n[1], day: n[2], hour: n[3], minute: n[4]))!
+        return Session(practiceID: practice, amount: 108, startedAt: at.addingTimeInterval(-3600), startExact: false,
+                       timeZoneID: ams, chosenDay: day.flatMap(CivilDate.init), loggedAt: at)
     }
 
-    func testNoSheetForExactStartsOrSameDay() {
-        let exact = Session(practiceID: "x", amount: 1, startedAt: date("2026-10-04T21:30:00Z"),
-                            startExact: true, timeZoneID: ams, loggedAt: date("2026-10-04T22:30:00Z"))
-        XCTAssertNil(AfterMidnight.check(exact))
-        let sameDay = Session(practiceID: "x", amount: 1, startedAt: date("2026-10-04T10:00:00Z"),
-                              startExact: false, timeZoneID: ams, loggedAt: date("2026-10-04T11:00:00Z"))
-        XCTAssertNil(AfterMidnight.check(sameDay))
+    func settle(_ s: Session, _ earlier: Session...) -> AfterMidnight.Settled { AfterMidnight.settle(s, earlier: earlier) }
+
+    func testBeforeTwoCountsForTheDayBeforeAndAsks() {
+        // 01:30: the estimated start (00:30) is already the new date, which used to count for it silently.
+        let r = settle(logged("2026-10-05T01:30"))
+        XCTAssertEqual(r.day, CivilDate("2026-10-04"))
+        XCTAssertEqual(r.sheet?.countedFor, CivilDate("2026-10-04"))
+        XCTAssertEqual(r.sheet?.alternative, CivilDate("2026-10-05"))
+        XCTAssertEqual(settle(logged("2026-10-05T00:20")).sheet?.countedFor, CivilDate("2026-10-04"))
+    }
+
+    func testLaterSessionsOfTheNightFollowTheAnswer() {
+        let kept = settle(logged("2026-10-05T01:50", "mandala"), logged("2026-10-05T00:40", day: "2026-10-04"))
+        XCTAssertEqual(kept.day, CivilDate("2026-10-04"))
+        XCTAssertNil(kept.sheet, "asked once a night")
+        let moved = settle(logged("2026-10-05T01:50", "mandala"), logged("2026-10-05T00:40", day: "2026-10-05"))
+        XCTAssertEqual(moved.day, CivilDate("2026-10-05"))
+        XCTAssertNil(moved.sheet)
+    }
+
+    func testTheNightRunsOnWithinFortyMinutes() {
+        let night = logged("2026-10-05T01:45", day: "2026-10-04")
+        let late = logged("2026-10-05T02:20")
+        XCTAssertEqual(settle(late, night).day, CivilDate("2026-10-04"))
+        XCTAssertNil(settle(late, night).sheet)
+        XCTAssertEqual(settle(logged("2026-10-05T02:55"), night, logged("2026-10-05T02:20", day: "2026-10-04")).day,
+                       CivilDate("2026-10-04"), "and so on down the chain")
+        XCTAssertEqual(settle(logged("2026-10-05T02:25"), night).day, CivilDate("2026-10-05"), "a 40-minute gap ends the night")
+        XCTAssertEqual(settle(late, logged("2026-10-05T01:45", day: "2026-10-05")).day, CivilDate("2026-10-05"),
+                       "a night moved to the logging day does not run on into the day before")
+    }
+
+    func testDaytimeSessionsCountForTheirStart() {
+        XCTAssertEqual(settle(logged("2026-10-05T10:00")).day, CivilDate("2026-10-05"))
+        XCTAssertNil(settle(logged("2026-10-05T10:00")).sheet)
+        XCTAssertEqual(settle(logged("2026-10-05T02:30"), logged("2026-10-05T01:30", day: "2026-10-04")).day, CivilDate("2026-10-05"))
+    }
+
+    func testExactStartsKeepTheirDay() {
+        let exact = Session(practiceID: "x", amount: 1, startedAt: date("2026-10-04T23:10:00Z"),
+                            startExact: true, timeZoneID: ams, loggedAt: date("2026-10-04T23:40:00Z"))
+        XCTAssertEqual(settle(exact).day, CivilDate("2026-10-05"))
+        XCTAssertNil(settle(exact).sheet)
     }
 
     func testLifetimeAndRoundsIncludeOpeningCount() {

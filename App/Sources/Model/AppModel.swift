@@ -141,7 +141,7 @@ final class AppModel: ObservableObject {
         guard let p = pending else { return }
         pending = nil
         do {
-            if let session = try database.finalise(p.sessionID, now: now) { offerAfterMidnight(session) }
+            if let session = try database.finalise(p.sessionID, now: now) { try settle(session) }
         } catch {
             storageError = error.localizedDescription
         }
@@ -153,9 +153,9 @@ final class AppModel: ObservableObject {
     private func resumeWindows(now: Date = Date()) {
         guard persistent else { return }
         do {
-            // One sheet at a time: the latest finalised session that asks for one.
-            if let s = try database.finaliseDue(at: now).sorted(by: { $0.loggedAt > $1.loggedAt })
-                .first(where: { AfterMidnight.check($0) != nil }) { offerAfterMidnight(s) }
+            // Oldest first, so the night rule's chain sees each one before the next;
+            // one sheet at a time: the latest that asks for one.
+            for s in try database.finaliseDue(at: now).sorted(by: { $0.loggedAt < $1.loggedAt }) { try settle(s) }
             let snap = try database.snapshot()
             let open = snap.sessions.filter { snap.pending[$0.id] != nil }.sorted { $0.loggedAt < $1.loggedAt }
             // At most one window: any older one closes now.
@@ -170,10 +170,20 @@ final class AppModel: ObservableObject {
         }
     }
 
-    private func offerAfterMidnight(_ session: Session) {
-        if let sheet = AfterMidnight.check(session) {
-            afterMidnight = AfterMidnightPrompt(session: session, sheet: sheet)
+    /// The night rule for a session just finalised (`AfterMidnight.settle`): its day
+    /// is stored when it is not its start's own date, and the sheet, if any, is
+    /// offered. The sheet names the day it counts for and offers the other one.
+    private func settle(_ session: Session) throws {
+        let snap = try database.snapshot().withoutPending
+        let settled = AfterMidnight.settle(session, earlier: snap.sessions.filter { $0.id != session.id })
+        let startDay = CivilDate.of(session.startedAt, in: session.timeZone)
+        let chosen: CivilDate? = settled.day == startDay ? nil : settled.day
+        var stored = session
+        if chosen != session.chosenDay {
+            try database.choose(day: chosen, forSession: session.id)
+            stored.chosenDay = chosen
         }
+        if let sheet = settled.sheet { afterMidnight = AfterMidnightPrompt(session: stored, sheet: sheet) }
     }
 
     func choose(day: CivilDate, for prompt: AfterMidnightPrompt) {
